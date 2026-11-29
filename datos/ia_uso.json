@@ -1,0 +1,15 @@
+{
+ "_nota": "Tokens usados por la IA, por mes y modelo.",
+ "meses": {
+  "2026-11": {
+   "claude-haiku-5-5": {
+    "llamadas": 4,
+    "tokens_entrada": 14367,
+    "tokens_salida": 8440,
+    "por_tarea": {
+     "clasificacion": 4
+    }
+   }
+  }
+ }
+}
