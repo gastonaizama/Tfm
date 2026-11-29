@@ -1,0 +1,240 @@
+{
+ "_nota": "Informes de inteligencia generados por la IA.",
+ "informes": [
+  {
+   "clave": "P009-2026-11-11|amarillo|hc-HC-017|",
+   "generado": "2026-11-29T01:56:01+00:00",
+   "modelo": "claude-sonnet-5-5",
+   "fecha": "2026-11-29",
+   "nivel": "amarillo",
+   "periodo": "P009-2026-11-11",
+   "titulo": "Alerta temprana Argentina: tensión con Irán y riesgo hacktivista (LulzSec Muslims) – semáforo AMARILLO",
+   "resumen_ejecutivo": "Irán declaró organizaciones terroristas a la Armada y la Fuerza Aérea argentinas el 11/11/2026, lo que dio inicio a la ventana de vigilancia [1]. No hay ataques de LulzSec registrados en la ventana (0). El semáforo AMARILLO refleja un contexto geopolítico tenso, sin actividad hostil observada del actor. Es posible que haya actividad hacktivista futura contra objetivos militares argentinos.",
+   "contexto_geopolitico": "El detonante fue la designación iraní de la Armada y la Fuerza Aérea argentinas como organizaciones terroristas. Fue presentada como represalia por la designación argentina de la Guardia Revolucionaria como organización terrorista en marzo de 2026 [1][2][3]. El Gobierno respondió y descartó reforzar las custodias de jefes militares [5][6]. Entre el 19 y el 20/11 el presidente Milei recibió una distinción de la AMIA, criticó a Irán y destacó el avance judicial por los atentados de 1992 y 1994 [8][9][10][11][12][13]. Se sumaron la audiencia en la Cámara Federal sobre la causa AMIA [14] y la condena argentina a amenazas iraníes contra el director del organismo nuclear de la ONU [15]. Las notas [16] y [17] no aportan elementos operativos relevantes.",
+   "actividad_observada": "No se registraron ataques ni reclamos de LulzSec Muslims contra objetivos argentinos en la ventana (11/11 a 02/12/2026). El historial del actor muestra que en 2024 reivindicó: una filtración de datos de militares y del Comando Conjunto de Ciberdefensa (feb. 2024) [18]; un defacement y borrado de archivos contra la Fuerza Aérea, en represalia por Gaza (ago. 2024) [19]; ataques contra el Ministerio de Salud y un medio de noticias (ago. 2024) [20]; y una extorsión por datos de unas 45.000 personas de Fuerzas Armadas y policía (ago. 2024) [21]. Esas reivindicaciones no fueron confirmadas oficialmente, según [18] y [19].",
+   "tecnicas_mitre": [
+    {
+     "id": "T1213",
+     "nombre": "Data from Information Repositories",
+     "observada": false
+    },
+    {
+     "id": "T1567",
+     "nombre": "Exfiltration Over Web Service",
+     "observada": false
+    },
+    {
+     "id": "T1491.002",
+     "nombre": "External Defacement",
+     "observada": false
+    },
+    {
+     "id": "T1485",
+     "nombre": "Data Destruction",
+     "observada": false
+    }
+   ],
+   "evaluacion": "Es posible que la escalada diplomática con Irán, dirigida contra la Armada y la Fuerza Aérea, motive reivindicaciones hacktivistas. Esto coincidiría con los blancos históricos del actor, que ya atacó a la Fuerza Aérea y a datos militares [18][19][21]. Hasta ahora, sin embargo, no hay actividad observada, y es poco probable inferir una relación causal. Si hubiera actividad, lo más probable serían filtración de datos, defacement o borrado de archivos, según el patrón histórico. El monitor mide coincidencia temporal, no atribución.",
+   "confianza_analitica": "baja",
+   "motivo_confianza": "No hay ataques en la ventana y el historial del actor se limita a 2024, con reivindicaciones no confirmadas. Las fuentes de la ventana son periodísticas y describen un contexto político, no actividad cibernética. La ventana sigue abierta hasta el 02/12.",
+   "recomendaciones": [
+    "Mantener el nivel AMARILLO y vigilar hasta el cierre de la ventana (02/12/2026).",
+    "Reforzar el monitoreo de sitios y servicios de las Fuerzas Armadas, en especial la Armada y la Fuerza Aérea, y de organismos públicos.",
+    "Revisar copias de seguridad, la integridad de sitios web y la exposición de bases con datos personales de personal militar y policial.",
+    "Vigilar canales donde el actor suele publicar reivindicaciones y contrastarlas antes de dar por válida cualquier filtración.",
+    "Preparar el protocolo de respuesta a extorsión por datos y a defacement."
+   ],
+   "fuentes": [
+    {
+     "n": 1,
+     "tipo": "hecho clave (detonante)",
+     "fecha": "2026-11-11",
+     "titulo": "Irán declara organizaciones terroristas a la Armada y la Fuerza Aérea argentinas",
+     "fuente": "Buenos Aires Times",
+     "url": "https://batimes.com.ar/news/world/iran-lists-argentinas-navy-air-force-as-terrorist-organisations.phtml",
+     "citada": true
+    },
+    {
+     "n": 2,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-11",
+     "titulo": "Irán declara  terroristas  a la Armada y la Fuerza Aérea de Argentina",
+     "fuente": "hispantv.com",
+     "url": "http://www.hispantv.com/noticias/politica/684189/iran-declara-terroristas-armada-fuerza-aerea-argentina",
+     "citada": true
+    },
+    {
+     "n": 3,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-12",
+     "titulo": "Irán declara  organizaciones terroristas  a las fuerzas armadas de Argentina",
+     "fuente": "elpais.com",
+     "url": "https://elpais.com/argentina/2026-11-11/iran-declara-organizaciones-terroristas-a-las-fuerzas-armadas-de-argentina.html",
+     "citada": true
+    },
+    {
+     "n": 4,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-12",
+     "titulo": "Video : IRÁN declara terroristas a la Armada y la Fuerza Aérea de ARGENTINA Gestión Mundo por Diario Gestión",
+     "fuente": "deperu.com",
+     "url": "https://www.deperu.com/tv/NwwgFk1fzeI.iran-declara-terroristas-a-la-armada-y-la-fuerza-aerea-de-argentina-gestion-mundo.UC1FZF46zaC26_CynNc786_g.html",
+     "citada": false
+    },
+    {
+     "n": 5,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-12",
+     "titulo": "Gobierno Milei respondió a Irán tras designar como  terroristas  a fuerzas militares de Argentina",
+     "fuente": "semana.com",
+     "url": "https://www.semana.com/mundo/articulo/debera-asumir-la-responsabilidad-iran-dice-a-argentina-tras-calificar-sus-fuerzas-militares-como-terroristas/202615/",
+     "citada": true
+    },
+    {
+     "n": 6,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-12",
+     "titulo": "Tensión con Irán : el Gobierno descarta reforzar las custodias de los jefes militares tras la declaración contra las Fuerzas Armadas - En la Casa Rosada y la cúpula militar interpretan que la catalogación de la Armada y la Fuerza Aérea como organizac...",
+     "fuente": "elliberal.com.ar",
+     "url": "https://www.elliberal.com.ar/nota/97726/2026/11/tension-con-iran--el-gobierno-descarta-reforzar-las-custodias-de-los-jefes-militares-tras-la-declaracion-contra-las-fuerzas-armadas",
+     "citada": true
+    },
+    {
+     "n": 7,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-19",
+     "titulo": "Irán y una provocación que no debe intimidar a la Argentina",
+     "fuente": "La Nación",
+     "url": "https://www.lanacion.com.ar/editoriales/iran-y-una-provocacion-que-no-debe-intimidar-a-la-argentina-nid19112026/",
+     "citada": false
+    },
+    {
+     "n": 8,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-20",
+     "titulo": "Milei recibió una distinción en la AMIA y afirmó :  Somos naciones hermanas en el dolor",
+     "fuente": "diariopanorama.com",
+     "url": "https://www.diariopanorama.com/noticia/573564/milei-recibio-distincion-amia-afirmo-somos-naciones-hermanas-dolor",
+     "citada": true
+    },
+    {
+     "n": 9,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-20",
+     "titulo": "Milei reivindicó el avance judicial por los atentados a la AMIA y la Embajada de Israel",
+     "fuente": "losandes.com.ar",
+     "url": "https://www.losandes.com.ar/politica/milei-reivindico-el-avance-judicial-los-atentados-la-amia-y-la-embajada-israel-n6014966",
+     "citada": true
+    },
+    {
+     "n": 10,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-20",
+     "titulo": "Javier Milei y sus medidas, en vivo: “Los responsables van a ser juzgados”, dijo el Presidente sobre el atentado a la AMIA",
+     "fuente": "La Nación",
+     "url": "https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-el-senado-aprobo-la-nueva-ley-de-discapacidad-y-la-adhesion-al-nid20112026/",
+     "citada": true
+    },
+    {
+     "n": 11,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-19",
+     "titulo": "Milei fue premiado en la AMIA y dijo que  podría haber sido uno  de los muertos del atentado",
+     "fuente": "perfil.com",
+     "url": "https://www.perfil.com/politica/milei-fue-premiado-en-la-amia-y-dijo-que-podria-haber-sido-uno-de-los-muertos-del-atentado-awLoG7g9Jj1B",
+     "citada": true
+    },
+    {
+     "n": 12,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-20",
+     "titulo": "El detrás de escena del encuentro que encabezó Milei con personajes políticos de alto perfil en Puerto Madero",
+     "fuente": "La Nación",
+     "url": "https://www.lanacion.com.ar/politica/el-detras-de-escena-del-encuentro-que-encabezo-milei-con-personajes-politicos-de-alto-perfil-en-nid19112026/",
+     "citada": true
+    },
+    {
+     "n": 13,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-20",
+     "titulo": "Críticas de Milei a Irán , en una cena contra el antisemitismo",
+     "fuente": "clarin.com",
+     "url": "https://www.clarin.com/politica/criticas-milei-iran-cena-antisemitismo_0_dhP0qvbSOp.html",
+     "citada": true
+    },
+    {
+     "n": 14,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-22",
+     "titulo": "Causa AMIA ante la Cámara Federal: los argumentos centrales que cuestionan la hipótesis iraní en la audiencia del martes",
+     "fuente": "Infobae",
+     "url": "https://www.infobae.com/judiciales/2026/11/22/causa-amia-ante-la-camara-federal-los-argumentos-centrales-que-cuestionan-la-hipotesis-irani-en-la-audiencia-del-martes/",
+     "citada": true
+    },
+    {
+     "n": 15,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-22",
+     "titulo": "Argentina condena \"amenazas\" de Irán contra el director del organismo nuclear de la ONU",
+     "fuente": "Infobae",
+     "url": "https://www.infobae.com/america/agencias/2026/11/22/argentina-condena-amenazas-de-iran-contra-el-director-del-organismo-nuclear-de-la-onu/",
+     "citada": true
+    },
+    {
+     "n": 16,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-27",
+     "titulo": "La influencer iraní que creció en Noruega, saltó a la fama en Los Angeles y hoy vive en Buenos Aires",
+     "fuente": "La Nación",
+     "url": "https://www.lanacion.com.ar/revista-living/la-influencer-irani-que-crecio-en-noruega-vivio-mas-de-20-anos-en-los-angeles-y-hoy-tiene-su-base-en-nid27112026/",
+     "citada": true
+    },
+    {
+     "n": 17,
+     "tipo": "noticia geopolítica en la ventana",
+     "fecha": "2026-11-28",
+     "titulo": "Clarín , Infobae y las mentiras sobre AMIA : ¿ Son o se hacen ?",
+     "fuente": "periodicotribuna.com.ar",
+     "url": "https://periodicotribuna.com.ar/clarin-infobae-y-las-mentiras-sobre-amia-son-o-se-hacen/",
+     "citada": true
+    },
+    {
+     "n": 18,
+     "tipo": "historial del actor (ataque anterior)",
+     "fecha": "2024-02-22",
+     "titulo": "LulzSec Muslims → Fuerzas Armadas / Ejército Argentino (Comando Conjunto de Ciberdefensa) (filtracion)",
+     "fuente": "Zona Militar",
+     "url": "https://www.zona-militar.com/2024/02/22/supuesto-hackeo-al-ambito-militar-argentino-desata-preocupaciones-en-materia-de-ciberdefensa/",
+     "citada": true
+    },
+    {
+     "n": 19,
+     "tipo": "historial del actor (ataque anterior)",
+     "fecha": "2024-08-01",
+     "titulo": "LulzSec Muslims → Fuerza Aérea Argentina (defacement)",
+     "fuente": "Revista Sociedade Militar",
+     "url": "https://www.sociedademilitar.com.br/2024/08/forca-aerea-argentina-e-atacada-pelo-grupo-lulzsec-muslims-e-isso-e-apenas-o-comeco-avisaram-amz.html",
+     "citada": true
+    },
+    {
+     "n": 20,
+     "tipo": "historial del actor (ataque anterior)",
+     "fecha": "2024-08-05",
+     "titulo": "LulzSec Muslims → Ministerio de Salud y un medio de noticias (otro)",
+     "fuente": "Daily Dark Web (X)",
+     "url": "https://x.com/DailyDarkWeb/status/1820459996934758458",
+     "citada": true
+    },
+    {
+     "n": 21,
+     "tipo": "historial del actor (ataque anterior)",
+     "fecha": "2024-08-15",
+     "titulo": "LulzSec Muslims → Gobierno argentino (datos de Fuerzas Armadas y policía) (filtracion)",
+     "fuente": "TecMundo",
+     "url": "https://www.tecmundo.com.br/seguranca/288335-argentina-sofre-chantagem-criminosos-invasao-cibernetica.htm",
+     "citada": true
+    }
+   ]
+  }
+ ]
+}

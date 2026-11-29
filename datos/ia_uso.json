@@ -9,6 +9,14 @@
     "por_tarea": {
      "clasificacion": 4
     }
+   },
+   "claude-sonnet-5-5": {
+    "llamadas": 1,
+    "tokens_entrada": 3992,
+    "tokens_salida": 1771,
+    "por_tarea": {
+     "informe": 1
+    }
    }
   }
  }
