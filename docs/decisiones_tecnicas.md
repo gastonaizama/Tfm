@@ -237,6 +237,13 @@ Formato de cada decisión: **contexto → decisión → motivo → alternativas 
 - **Tolerancia a fallas:** cualquier error de la API se registra y la revisión continúa; lo no clasificado se reintenta en la siguiente revisión.
 - **Costo:** se registran los tokens de cada llamada (`datos/ia_uso.json`) y la web muestra el costo estimado del mes.
 
+
+### D38. Rediseño de la página (28/11/2026)
+- **Pedido del autor:** pantalla principal con lo esencial, el resto en solapas; mapa de la República Argentina; informe de inteligencia en una ventana aparte, descargable.
+- **Solapas con dirección propia** (`#resumen`, `#mapa`, …) para compartir enlaces directos; el selector de fechas solo aparece donde se usa.
+- **Mapa:** contorno de Natural Earth (dominio público), simplificado e incluido en `web/mapa_ar.js` (sin conexión externa), con las Islas Malvinas. La provincia de cada incidente se deduce del objetivo (`monitor/provincias.py`); los organismos nacionales se ubican en CABA, sede del Gobierno nacional, marcados como "ubicación inferida". Es solo visual: no entra en ningún cálculo. Escala de color por tramos para que CABA no oculte al resto.
+- **Informe:** ventana modal con el informe completo; descarga como HTML autónomo (tema claro) e impresión / PDF desde el navegador, sin librerías externas.
+
 ---
 
 ## G. Limitaciones y consideraciones éticas

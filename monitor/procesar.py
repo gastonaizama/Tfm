@@ -9,6 +9,7 @@ from .config import (ARCHIVO_ESTADO_FUENTES, ARCHIVO_GDELT_HIST, ARCHIVO_NOTICIA
                      cargar_mapeo_mitre, guardar_json, leer_json)
 from .fuentes import gdelt, rss, telegram
 from .ia import integracion as ia
+from . import provincias
 from .texto import buscar_terminos, normalizar
 
 
@@ -197,6 +198,8 @@ def ejecutar(recolectar_en_vivo: bool = True) -> dict:
         "comparacion_modos": comparacion,
         "incidentes_sin_fecha": [e for e in historico.cargar_incidentes_sin_fecha() if en_foco(e, alcance)],
         "incidentes_descartados": [e for e in historico.cargar_incidentes_descartados() if en_foco(e, alcance)],
+        # Mapa de Argentina: incidentes cargados de todos los actores, con su provincia (aproximada).
+        "incidentes_mapa": provincias.incidentes_para_mapa(eventos),
         "informe_ia": salida_ia.get("informe"),
         "ia": {k: v for k, v in salida_ia.items() if k != "informe"} or None,
     }

@@ -5,100 +5,194 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monitor Ciber-Geopolítico AR</title>
   <meta name="description" content="Alerta temprana de hacktivismo contra Argentina a partir de hechos geopolíticos (TFM – Máster en Cyber Threat Intelligence, KSchool).">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f1f1d%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225%22 fill=%22%23fab219%22/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230b1a1d%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225%22 fill=%22%232fd1a0%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <header class="cabecera">
-    <div>
-      <h1>Monitor Ciber-Geopolítico · Argentina</h1>
-      <p class="sub">Alerta temprana de hacktivismo pro-Palestina (foco: LulzSec) tras hechos geopolíticos · Fase 1 (reglas, sin IA)</p>
+    <div class="cabecera-in">
+      <a class="marca" href="#resumen" aria-label="Inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 9v10c0 9-6 15-14 18C12 34 6 28 6 19V9Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 19 26 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="19" r="1.8" fill="currentColor"/></svg>
+        <span><b>Monitor<span class="acento"> AR</span></b><small>CIBER-GEOPOLÍTICO · ALERTA TEMPRANA</small></span>
+      </a>
+      <div class="cabecera-acciones">
+        <span class="vivo" id="actualizado"><span class="punto"></span>Cargando…</span>
+        <button type="button" class="btn-informe" id="btn-informe">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z M12 2v4h4 M8 10h6 M8 13h6 M8 16h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Informe de inteligencia
+        </button>
+      </div>
     </div>
-    <p class="actualizado" id="actualizado">Cargando datos…</p>
+    <nav class="solapas" role="tablist" aria-label="Secciones">
+      <button role="tab" data-tab="resumen">Resumen</button>
+      <button role="tab" data-tab="linea">Línea de tiempo</button>
+      <button role="tab" data-tab="alertas">Alertas</button>
+      <button role="tab" data-tab="actor">Actor: LulzSec</button>
+      <button role="tab" data-tab="mapa">Mapa</button>
+      <button role="tab" data-tab="evaluacion">Evaluación</button>
+      <button role="tab" data-tab="ia">Reglas vs. IA</button>
+      <button role="tab" data-tab="eventos">Eventos</button>
+      <button role="tab" data-tab="fuentes">Fuentes y método</button>
+    </nav>
   </header>
 
-  <section class="controles" aria-label="Selector de fechas">
-    <div class="modo" role="group" aria-label="Modo">
-      <button type="button" id="btn-vivo" class="activo" aria-pressed="true">En vivo</button>
-      <button type="button" id="btn-hist" aria-pressed="false">Histórico</button>
-    </div>
-    <label>Desde <input type="date" id="desde"></label>
-    <label>Hasta <input type="date" id="hasta"></label>
-    <span id="presets" class="presets"></span>
-  </section>
-
   <main>
-    <p class="aviso" id="aviso-hist" hidden>⏳ El histórico de GDELT todavía se está descargando por partes (cada revisión avanza un tramo). Mientras tanto, el modo histórico muestra los hechos clave y los incidentes cargados a mano.</p>
-    <section class="tarjeta semaforo-tarjeta" aria-live="polite">
-      <div class="semaforo" id="semaforo" role="img" aria-label="Semáforo">
-        <span class="luz verde"></span><span class="luz amarillo"></span><span class="luz rojo"></span>
+    <!-- Selector de periodo: solo en las solapas que dependen de fechas -->
+    <section class="controles" id="controles" aria-label="Periodo" hidden>
+      <div class="modo" role="group" aria-label="Modo">
+        <button type="button" id="btn-vivo" class="activo" aria-pressed="true">En vivo</button>
+        <button type="button" id="btn-hist" aria-pressed="false">Histórico</button>
       </div>
-      <div class="semaforo-texto">
-        <p class="etiqueta" id="sem-contexto">Nivel actual</p>
-        <p class="nivel" id="sem-nivel">—</p>
-        <p id="sem-detalle" class="detalle"></p>
+      <label>Desde <input type="date" id="desde"></label>
+      <label>Hasta <input type="date" id="hasta"></label>
+      <span id="presets" class="presets"></span>
+    </section>
+    <p class="aviso" id="aviso-hist" hidden>El histórico de GDELT todavía se está descargando por partes. Mientras tanto, el modo histórico muestra los hechos clave y los incidentes cargados a mano.</p>
+
+    <!-- RESUMEN -->
+    <section class="panel" id="panel-resumen" role="tabpanel">
+      <p class="etiqueta-mono">MONITOREO 24/7 · FOCO: LULZSEC MUSLIMS</p>
+      <h1 class="titular"><span class="acento">Riesgo hacktivista</span> contra Argentina</h1>
+      <p class="bajada" id="bajada"></p>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grilla-2">
+        <section class="tarjeta">
+          <div class="tarjeta-titulo"><h2>Últimos eventos</h2><button type="button" class="pildora" data-ir="eventos">Todos los eventos →</button></div>
+          <ol class="ultimos" id="ultimos"></ol>
+        </section>
+        <section class="tarjeta">
+          <div class="tarjeta-titulo"><h2>Incidentes por provincia</h2><button type="button" class="pildora" data-ir="mapa">Mapa completo →</button></div>
+          <div class="mapa mapa-mini" id="mapa-mini"></div>
+        </section>
       </div>
-      <dl class="resumen" id="resumen"></dl>
     </section>
 
-    <section class="tarjeta" id="perfil-actor" aria-labelledby="perfil-titulo">
-      <div class="tarjeta-titulo"><h2 id="perfil-titulo">Perfil del actor: LulzSec Muslims</h2><span class="contador">Actor en foco de la plataforma</span></div>
-      <div id="perfil-contenido"></div>
+    <!-- LÍNEA DE TIEMPO -->
+    <section class="panel" id="panel-linea" role="tabpanel" hidden>
+      <section class="tarjeta semaforo-tarjeta" aria-live="polite">
+        <div class="semaforo" id="semaforo" role="img" aria-label="Semáforo">
+          <span class="luz verde"></span><span class="luz amarillo"></span><span class="luz rojo"></span>
+        </div>
+        <div class="semaforo-texto">
+          <p class="etiqueta" id="sem-contexto">Nivel actual</p>
+          <p class="nivel" id="sem-nivel">—</p>
+          <p id="sem-detalle" class="detalle"></p>
+        </div>
+        <dl class="resumen" id="resumen"></dl>
+      </section>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo">
+          <h2>Línea de tiempo</h2>
+          <ul class="leyenda">
+            <li><span class="mk geo"></span>Hechos geopolíticos (noticias por día)</li>
+            <li><span class="mk ataque"></span>Ataques contra objetivos argentinos</li>
+            <li><span class="mk curado"></span>Carga manual (hecho clave / incidente)</li>
+            <li><span class="mk banda-a"></span>Ventana de vigilancia</li>
+            <li><span class="mk banda-r"></span>Ventana con ataque</li>
+          </ul>
+        </div>
+        <div id="linea" class="linea"></div>
+        <div id="tooltip" class="tooltip" role="status" hidden></div>
+        <div id="detalle-dia" class="detalle-dia" hidden></div>
+      </section>
     </section>
 
-    <section class="tarjeta">
-      <div class="tarjeta-titulo">
-        <h2>Línea de tiempo</h2>
-        <ul class="leyenda">
-          <li><span class="mk geo"></span>Hechos geopolíticos (noticias por día)</li>
-          <li><span class="mk ataque"></span>Ataques contra objetivos argentinos</li>
-          <li><span class="mk curado"></span>Carga manual (hecho clave / incidente)</li>
-          <li><span class="mk banda-a"></span>Ventana de vigilancia</li>
-          <li><span class="mk banda-r"></span>Ventana con ataque</li>
-        </ul>
-      </div>
-      <div id="linea" class="linea"></div>
-      <div id="tooltip" class="tooltip" role="status" hidden></div>
-      <div id="detalle-dia" class="detalle-dia" hidden></div>
+    <!-- ALERTAS -->
+    <section class="panel" id="panel-alertas" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo">
+          <h2>Alertas</h2>
+          <span class="contador"><span id="contador-alertas"></span>
+            <label class="interruptor"><input type="checkbox" id="ver-info"> Ver informativas (ataques sin detonante)</label></span>
+        </div>
+        <ol id="alertas" class="alertas"></ol>
+      </section>
     </section>
 
-    <section class="tarjeta">
-      <div class="tarjeta-titulo">
-        <h2>Alertas</h2>
-        <span class="contador"><span id="contador-alertas"></span>
-          <label class="interruptor"><input type="checkbox" id="ver-info"> Ver informativas (ataques sin detonante)</label></span>
-      </div>
-      <ol id="alertas" class="alertas"></ol>
+    <!-- ACTOR -->
+    <section class="panel" id="panel-actor" role="tabpanel" hidden>
+      <section class="tarjeta" id="perfil-actor">
+        <div class="tarjeta-titulo"><h2>Perfil del actor: LulzSec Muslims</h2><span class="contador">Actor en foco de la plataforma</span></div>
+        <div id="perfil-contenido"></div>
+      </section>
     </section>
 
-    <section class="tarjeta">
-      <div class="tarjeta-titulo"><h2>Evaluación del modelo</h2><span class="contador">¿Los ataques caen dentro de las ventanas de vigilancia?</span></div>
-      <div id="evaluacion"></div>
-      <div id="sin-fecha" class="detalle-dia" hidden></div>
+    <!-- MAPA -->
+    <section class="panel" id="panel-mapa" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo">
+          <h2>Mapa de la República Argentina</h2>
+          <div class="modo" role="group" aria-label="Actores">
+            <button type="button" id="mapa-foco" class="activo" aria-pressed="true">Solo LulzSec</button>
+            <button type="button" id="mapa-todos" aria-pressed="false">Todos los actores</button>
+          </div>
+        </div>
+        <div class="mapa-grande">
+          <div class="mapa" id="mapa-grande"></div>
+          <div id="mapa-lista" class="mapa-lista"></div>
+        </div>
+      </section>
     </section>
 
-    <section class="tarjeta" id="informe-ia" hidden>
-      <h2>Inteligencia artificial: informe y comparación</h2>
-      <div id="informe-contenido"></div>
+    <!-- EVALUACIÓN -->
+    <section class="panel" id="panel-evaluacion" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Evaluación del modelo</h2><span class="contador">¿Los ataques caen dentro de las ventanas de vigilancia?</span></div>
+        <div id="evaluacion"></div>
+        <div id="sin-fecha" class="detalle-dia" hidden></div>
+      </section>
     </section>
 
-    <details class="tarjeta">
-      <summary><h2>Tabla de eventos del periodo</h2></summary>
-      <div class="tabla-scroll"><table id="tabla"><thead><tr><th>Fecha</th><th>Carril</th><th>Título</th><th>Fuente</th><th>MITRE</th><th>IA (Haiku)</th></tr></thead><tbody></tbody></table></div>
-    </details>
+    <!-- IA -->
+    <section class="panel" id="panel-ia" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Reglas vs. inteligencia artificial</h2><span class="contador">Claude Haiku 5.5 clasifica cada noticia; el semáforo no cambia</span></div>
+        <div id="ia-contenido"></div>
+      </section>
+    </section>
 
-    <details class="tarjeta">
-      <summary><h2>Estado de las fuentes y metodología</h2></summary>
-      <div id="fuentes"></div>
-      <div id="metodologia" class="metodologia"></div>
-    </details>
+    <!-- EVENTOS -->
+    <section class="panel" id="panel-eventos" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Eventos del periodo</h2><span class="contador" id="contador-eventos"></span></div>
+        <div class="tabla-scroll alta"><table id="tabla"><thead><tr><th>Fecha</th><th>Carril</th><th>Título</th><th>Fuente</th><th>MITRE</th><th>IA (Haiku)</th></tr></thead><tbody></tbody></table></div>
+      </section>
+    </section>
+
+    <!-- FUENTES -->
+    <section class="panel" id="panel-fuentes" role="tabpanel" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Estado de las fuentes</h2></div>
+        <div id="fuentes"></div>
+      </section>
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Metodología</h2></div>
+        <div id="metodologia" class="metodologia"></div>
+      </section>
+    </section>
   </main>
+
+  <!-- Ventana del informe de inteligencia -->
+  <dialog id="dlg-informe" class="dialogo" aria-labelledby="dlg-titulo">
+    <div class="dialogo-cab">
+      <h2 id="dlg-titulo">Informe de inteligencia</h2>
+      <div class="dialogo-acciones">
+        <button type="button" id="inf-descargar">Descargar (HTML)</button>
+        <button type="button" id="inf-imprimir">Imprimir / PDF</button>
+        <button type="button" id="inf-cerrar" class="cerrar" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="dialogo-cuerpo" id="informe-contenido"></div>
+  </dialog>
 
   <footer>
     TFM · Máster en Cyber Threat Intelligence (KSchool) ·
     <a href="https://github.com/gastonaizama/Tfm">Código fuente</a> ·
-    Datos: GDELT Project, feeds RSS públicos, MITRE ATT&amp;CK®
+    Datos: GDELT Project, feeds RSS públicos, MITRE ATT&amp;CK®, mapa: Natural Earth
   </footer>
+  <script src="mapa_ar.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

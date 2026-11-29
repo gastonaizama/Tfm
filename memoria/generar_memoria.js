@@ -338,9 +338,9 @@ add(
 // 8. Web
 add(
   H1("8. La página web"),
-  P("La página tiene una sola pantalla, como se pidió en los requisitos. Funciona en computadora y en celular, en modo claro y oscuro, y no depende de librerías externas."),
+  P("Hasta el 28/11/2026 la página tenía una sola pantalla, como se pidió en los requisitos iniciales. Ese día el autor pidió un rediseño (sección 8.2): un tablero oscuro organizado en **solapas**, con lo más importante en la pantalla principal, un **mapa de la República Argentina** y el informe de inteligencia en una **ventana aparte**. Funciona en computadora y en celular y no depende de librerías externas. Las secciones 8.1 y siguientes describen los componentes, que se conservan dentro de las solapas."),
   ...figura("web_vivo.png", "Modo en vivo (últimos 30 días): semáforo, línea de tiempo y alertas. Datos reales de la primera revisión, 12/10/2026."),
-  H2("8.1. Componentes"),
+  H2("8.1. Componentes (primera versión)"),
   V("**Semáforo:** nivel actual (o el nivel en la fecha final del rango, en modo histórico) y resumen del período: cantidad de hechos, ataques, días en amarillo y en rojo, y nivel máximo."),
   V("**Perfil del actor:** ficha de LulzSec Muslims (desde el 31/10/2026) con quién es, motivación declarada, objetivos en Argentina y técnicas MITRE ATT&CK. Incluye el historial de ataques contra Argentina, generado desde los incidentes cargados, con el hecho clave previo y los días transcurridos; el resultado de la evaluación con la ventana del semáforo; y las limitaciones y el método de recolección."),
   ...figura("web_perfil_actor.png", "Sección «Perfil del actor» (31/10/2026): 3 de los 4 ataques de LulzSec Muslims ocurrieron dentro de los 21 días posteriores a un hecho clave."),
@@ -353,6 +353,16 @@ add(
   ...figura("web_alertas_info.png", "Alerta informativa real detectada automáticamente: el ciberataque a la Asociación del Fútbol Argentino (fuente: WeLiveSecurity)."),
   ...figura("web_fuentes.png", "Diagnóstico de fuentes de la última revisión y explicación de la metodología, visibles en la propia página."),
   ...figura("web_movil.png", "Vista en celular.", 260),
+  H2("8.2. Rediseño: tablero con solapas (28/11/2026)"),
+  P("A pedido del autor, tomando como referencia el estilo de los tableros de monitoreo de amenazas, la página se reorganizó para que la pantalla principal muestre solo lo esencial y el resto quede en solapas que el usuario elige."),
+  V("**Cabecera fija:** nombre del monitor, indicador «en vivo» con el tiempo desde la última revisión y el botón **«Informe de inteligencia»**, que se resalta en amarillo o rojo según el nivel del informe vigente."),
+  V("**Solapas:** Resumen, Línea de tiempo, Alertas, Actor: LulzSec, Mapa, Evaluación, Reglas vs. IA, Eventos, y Fuentes y método. Cada solapa tiene su propia dirección (por ejemplo `#mapa`), así que se puede compartir un enlace directo. El selector de fechas aparece solo en las solapas que lo usan (línea de tiempo, alertas y eventos)."),
+  V("**Resumen (pantalla principal):** cinco indicadores (nivel actual con el avance de la ventana de vigilancia; noticias geopolíticas de los últimos 30 días con su variación y una minigráfica diaria; ataques de LulzSec en 30 días; hechos clave del último año frente al anterior; fuentes en línea por tipo), los últimos eventos con la opinión de la IA, y el mapa."),
+  V("**Mapa de la República Argentina:** incidentes cargados por provincia, con la opción de ver solo LulzSec o todos los actores; al elegir una provincia se listan sus incidentes. El contorno proviene de Natural Earth (dominio público), simplificado e incluido en la propia página, e incluye las Islas Malvinas. La provincia se deduce del objetivo atacado (`monitor/provincias.py`); los organismos nacionales se ubican en la Ciudad Autónoma de Buenos Aires, sede del Gobierno nacional. Es una aproximación visual y no entra en ningún cálculo (decisión D38). La escala de colores es por tramos (0, 1, 2–3, 4–9, 10 o más) para que CABA, que concentra los organismos nacionales, no oculte al resto."),
+  V("**Ventana del informe de inteligencia:** muestra el informe completo de Sonnet, con secciones, citas enlazadas y la lista de fuentes. Permite **descargarlo** como archivo HTML autónomo (tema claro, listo para imprimir) o **imprimirlo / guardarlo como PDF** desde el navegador."),
+  ...figura("web_resumen.png", "Pantalla principal rediseñada (28/11/2026): indicadores, últimos eventos y mapa de incidentes por provincia, con el semáforo en amarillo."),
+  ...figura("web_mapa.png", "Solapa «Mapa»: incidentes por provincia de todos los actores, con su tabla. 14 de los 19 incidentes con fecha corresponden a organismos nacionales y se ubican en CABA."),
+  ...figura("web_informe_ventana.png", "Ventana del informe de inteligencia, con los botones para descargarlo o imprimirlo."),
 );
 
 // 9. Automatización y puesta en marcha
@@ -463,6 +473,7 @@ add(
     ["D35", "Detonantes curados, ventana de 21 días y validación por tramos", "Reducir el ruido de las ventanas encadenadas"],
     ["D36", "Plataforma centrada en LulzSec; otros actores solo como comparación", "Decisión del autor sobre el alcance"],
     ["D37", "Informe de la IA también en amarillo, con caché por situación", "Alerta temprana con informe, sin multiplicar el costo"],
+    ["D38", "Rediseño en solapas, mapa de Argentina e informe en ventana", "Pedido del autor: pantalla principal con lo esencial"],
   ], [1100, 4600, 3938]),
 );
 

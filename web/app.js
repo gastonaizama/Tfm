@@ -27,9 +27,19 @@ const hoyISO = () => aISO(new Date());
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const enlace = (url, txt) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>` : esc(txt);
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+function haceCuanto(iso) {
+  const min = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (min < 1) return "recién";
+  if (min < 60) return `hace ${min} min`;
+  const h = Math.round(min / 60); if (h < 24) return `hace ${h} h`;
+  const dd = Math.round(h / 24); return dd < 31 ? `hace ${plural(dd, "día", "días")}` : fechaLarga(iso.slice(0, 10));
+}
 const esCurado = (e) => e.origen === "hecho_clave" || e.origen === "incidente_csv";
 
 // ---------- carga ----------
+const SOLAPAS = ["resumen", "linea", "alertas", "actor", "mapa", "evaluacion", "ia", "eventos", "fuentes"];
+const CON_PERIODO = new Set(["linea", "alertas", "eventos"]);
+
 async function iniciar() {
   try {
     const r = await fetch("datos.json", { cache: "no-store" });
@@ -42,12 +52,13 @@ async function iniciar() {
   const d = estado.datos;
   d.porId = Object.fromEntries(d.eventos.map((e) => [e.id, e]));
   d.serieMap = Object.fromEntries(d.serie_diaria.map((s) => [s.dia, s]));
-  $("actualizado").textContent = "Última revisión: " + new Date(d.generado).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" });
+  $("actualizado").innerHTML = `<span class="punto"></span><b>EN VIVO</b> revisado ${esc(haceCuanto(d.generado))}`;
+  $("actualizado").title = "Última revisión: " + new Date(d.generado).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" });
 
   $("btn-vivo").onclick = () => modoVivo();
   $("btn-hist").onclick = () => modoHistorico();
   const presets = d.parametros.periodos_web || [];
-  $("presets").innerHTML = presets.map((p, i) => `<button type="button" class="secundario" data-i="${i}">${esc(p.nombre)}</button>`).join("");
+  $("presets").innerHTML = presets.map((p, i) => `<button type="button" data-i="${i}">${esc(p.nombre)}</button>`).join("");
   $("presets").querySelectorAll("button").forEach((b) => (b.onclick = () => modoHistorico(presets[+b.dataset.i])));
   $("desde").onchange = $("hasta").onchange = () => {
     estado.desde = $("desde").value; estado.hasta = $("hasta").value;
@@ -56,9 +67,42 @@ async function iniciar() {
     render();
   };
   $("ver-info").onchange = renderAlertas;
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(dibujarLinea, 150); });
-  renderFuentes(); renderMetodologia(); renderInforme(); renderPerfil(); renderEvaluacion(); renderSinFecha();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (estado.solapa === "linea") dibujarLinea(); }, 150); });
+
+  // Solapas
+  document.querySelectorAll(".solapas button").forEach((b) => (b.onclick = () => irA(b.dataset.tab)));
+  document.querySelectorAll("[data-ir]").forEach((b) => (b.onclick = () => irA(b.dataset.ir)));
+  window.addEventListener("hashchange", () => irA(location.hash.slice(1), false));
+
+  // Informe de inteligencia (ventana)
+  if (d.informe_ia?.nivel) $("btn-informe").dataset.nivel = d.informe_ia.nivel;
+  $("btn-informe").onclick = abrirInforme;
+  $("inf-cerrar").onclick = () => $("dlg-informe").close();
+  $("dlg-informe").addEventListener("click", (ev) => { if (ev.target === $("dlg-informe")) $("dlg-informe").close(); });
+  $("inf-descargar").onclick = descargarInforme;
+  $("inf-imprimir").onclick = imprimirInforme;
+
+  // Mapa: todos los actores o solo LulzSec
+  estado.mapaFoco = false;
+  $("mapa-foco").onclick = () => { estado.mapaFoco = true; renderMapaGrande(); };
+  $("mapa-todos").onclick = () => { estado.mapaFoco = false; renderMapaGrande(); };
+
+  estado.solapa = "resumen";
+  renderResumen(); renderFuentes(); renderMetodologia(); renderIA(); renderPerfil(); renderEvaluacion(); renderSinFecha(); renderMapaGrande();
   modoVivo();
+  irA(SOLAPAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "resumen", false);
+}
+
+function irA(tab, conHash = true) {
+  if (!SOLAPAS.includes(tab)) tab = "resumen";
+  estado.solapa = tab;
+  document.querySelectorAll(".solapas button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  SOLAPAS.forEach((s) => ($("panel-" + s).hidden = s !== tab));
+  $("controles").hidden = !CON_PERIODO.has(tab);
+  $("aviso-hist").hidden = !CON_PERIODO.has(tab) || estado.modo !== "historico" || !!(estado.datos.historico_gdelt || {}).completo;
+  if (tab === "linea") dibujarLinea();
+  if (conHash && location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+  window.scrollTo({ top: 0 });
 }
 
 function marcarModo(m) {
@@ -78,7 +122,7 @@ function modoVivo() {
 function modoHistorico(preset) {
   marcarModo("historico");
   const h = estado.datos.historico_gdelt || {};
-  $("aviso-hist").hidden = !!h.completo;
+  $("aviso-hist").hidden = !!h.completo || !CON_PERIODO.has(estado.solapa);
   const presets = estado.datos.parametros.periodos_web || [];
   const p = preset || presets[presets.length - 1] || estado.datos.parametros.historico;
   estado.desde = p.inicio;
@@ -89,7 +133,8 @@ function modoHistorico(preset) {
 function render() {
   $("desde").value = estado.desde; $("hasta").value = estado.hasta;
   estado.diaSel = null; $("detalle-dia").hidden = true;
-  renderSemaforo(); dibujarLinea(); renderAlertas(); renderTabla();
+  renderSemaforo(); renderAlertas(); renderTabla();
+  if (estado.solapa === "linea") dibujarLinea();
 }
 
 const eventosEnRango = () => estado.datos.eventos.filter((e) => e.dia >= estado.desde && e.dia <= estado.hasta);
@@ -419,7 +464,10 @@ function renderAlertas() {
 
 // ---------- tabla accesible ----------
 function renderTabla() {
-  const evs = eventosEnRango().slice().reverse().slice(0, 1500);
+  const todos = eventosEnRango();
+  const evs = todos.slice().reverse().slice(0, 1500);
+  $("contador-eventos").textContent = `${plural(todos.length, "evento", "eventos")} · ${fechaLarga(estado.desde)} – ${fechaLarga(estado.hasta)}` +
+    (todos.length > 1500 ? " · se muestran los 1.500 más recientes" : "");
   $("tabla").querySelector("tbody").innerHTML = evs.map((e) => `<tr>
     <td style="white-space:nowrap">${e.dia}</td><td>${e.carril === "geo" ? "Geopolítico" : "Ataque"}</td>
     <td>${enlace(e.url, e.titulo)}</td><td>${esc(e.fuente)}<br><small>${ORIGEN_TXT[e.origen] || e.origen}</small></td>
@@ -460,6 +508,208 @@ function celdaIA(ia) {
   if (!ia) return `<span class="vacio">—</span>`;
   return `<span title="${esc(ia.justificacion)}">${CAT_IA[ia.categoria] || esc(ia.categoria)}${ia.es_detonante ? " · detonante" : ""}<br><small>confianza ${esc(ia.confianza)}</small></span>`;
 }
+
+// ---------- RESUMEN: KPI, últimos eventos y mapa ----------
+const enUltimos = (e, dias, hasta = hoyISO()) => e.dia > sumarDias(hasta, -dias) && e.dia <= hasta;
+function variacion(ahora, antes, subeEsMalo = true) {
+  if (!antes && !ahora) return `<small class="var-igual">= 0</small>`;
+  if (!antes) return `<small class="${subeEsMalo ? "var-sube" : "var-baja"}">nuevo</small>`;
+  const p = Math.round(((ahora - antes) / antes) * 100);
+  if (p === 0) return `<small class="var-igual">= 0 %</small>`;
+  const sube = p > 0;
+  return `<small class="${sube === subeEsMalo ? "var-sube" : "var-baja"}">${sube ? "▲ +" : "▼ "}${p} %</small>`;
+}
+function sparkline(valores, color = "var(--acento)") {
+  const W = 200, H = 40, n = valores.length, max = Math.max(1, ...valores);
+  const pts = valores.map((v, i) => [(i / Math.max(1, n - 1)) * W, H - 4 - (v / max) * (H - 10)]);
+  const linea = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+  const ult = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${linea}L${W},${H}L0,${H}Z" fill="${color}" opacity=".12"/>
+    <path d="${linea}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+    <circle cx="${ult[0]}" cy="${ult[1]}" r="3" fill="${color}"/></svg>`;
+}
+const barra = (etq, valor, total, mal = false, frac = null) =>
+  `<div class="barra${mal ? " mal" : ""}"><span>${etq}</span><i style="--p:${Math.round((frac ?? (total ? valor / total : 0)) * 100)}%"></i><b>${valor}</b></div>`;
+
+function renderResumen() {
+  const d = estado.datos, hoy = d.actual.fecha;
+  const a = d.actual, per = a.periodo;
+  const geo = d.eventos.filter((e) => e.carril === "geo" && !esCurado(e));
+  const atq = d.eventos.filter((e) => e.carril === "ataque");
+  const hechos = d.eventos.filter((e) => e.origen === "hecho_clave").sort((x, y) => x.dia.localeCompare(y.dia));
+  const ultHecho = hechos[hechos.length - 1];
+  const atqOrden = atq.slice().sort((x, y) => x.dia.localeCompare(y.dia));
+  const ultAtq = atqOrden[atqOrden.length - 1];
+
+  // Serie diaria de noticias geopolíticas (30 días)
+  const serie = [];
+  for (let i = 29; i >= 0; i--) { const dia = sumarDias(hoy, -i); serie.push(geo.filter((e) => e.dia === dia).length); }
+  const geo30 = geo.filter((e) => enUltimos(e, 30, hoy)).length;
+  const geo30a = geo.filter((e) => enUltimos(e, 30, sumarDias(hoy, -30))).length;
+  const atq30 = atq.filter((e) => enUltimos(e, 30, hoy)).length;
+  const atq30a = atq.filter((e) => enUltimos(e, 30, sumarDias(hoy, -30))).length;
+  const hc12 = hechos.filter((e) => enUltimos(e, 365, hoy)).length;
+  const hc12a = hechos.filter((e) => enUltimos(e, 365, sumarDias(hoy, -365))).length;
+
+  const ventana = d.parametros.ventana_vigilancia_dias;
+  const transcurridos = per ? difDias(per.inicio, hoy) + 1 : 0;
+  const total = per ? difDias(per.inicio, per.fin) + 1 : ventana;
+  const quedan = per ? difDias(hoy, per.fin) : 0;
+
+  const fu = (d.fuentes && d.fuentes.fuentes) || [];
+  const tipoFuente = (x) => /telegram|t\.me/i.test(x.nombre + x.url) ? "Telegram" : /gdelt/i.test(x.nombre) ? "GDELT" : "RSS";
+  const grupoF = (t) => { const l = fu.filter((x) => tipoFuente(x) === t); return [l.filter((x) => x.ok).length, l.length]; };
+  const okF = fu.filter((x) => x.ok).length;
+
+  const ico = (t) => `<span class="kpi-ico" aria-hidden="true">${t}</span>`;
+  $("kpis").innerHTML = `
+    <article class="kpi nivel-${a.nivel}">
+      <div class="kpi-cab">Nivel actual ${ico("◉")}</div>
+      <div class="kpi-valor"><span class="mini-semaforo" data-nivel="${a.nivel}"><span class="v"></span><span class="a"></span><span class="r"></span></span>
+        <span class="nivel-txt-${a.nivel}">${NIVEL_TXT[a.nivel]}</span></div>
+      <p class="kpi-nota">${per ? `Ventana abierta el ${fechaLarga(per.inicio)} · cierra el ${fechaLarga(per.fin)}` : "Sin ventana de vigilancia abierta"}</p>
+      <div class="barras">${per ? barra("Día", `${transcurridos}/${total}`, 0, a.nivel === "rojo", transcurridos / total) + `<div class="kpi-nota">${quedan > 0 ? `quedan ${plural(quedan, "día", "días")}` : "último día"} · ${plural(per.ataques.length, "ataque", "ataques")} en la ventana</div>` : `<div class="kpi-nota">Se enciende con un hecho clave</div>`}</div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-cab">Noticias geopolíticas · 30 días ${ico("◎")}</div>
+      <div class="kpi-valor">${geo30} ${variacion(geo30, geo30a, false)}</div>
+      <p class="kpi-nota">frente a los 30 días anteriores (${geo30a})</p>
+      ${sparkline(serie)}
+    </article>
+    <article class="kpi">
+      <div class="kpi-cab">Ataques de LulzSec · 30 días ${ico("⚑")}</div>
+      <div class="kpi-valor">${atq30} ${variacion(atq30, atq30a)}</div>
+      <p class="kpi-nota">${plural(atq.length, "ataque registrado", "ataques registrados")} en total</p>
+      <div class="barras"><div class="kpi-nota">Último: ${ultAtq ? `${fechaLarga(ultAtq.dia)}` : "—"}</div></div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-cab">Hechos clave ${ico("◆")}</div>
+      <div class="kpi-valor">${hechos.length}</div>
+      <p class="kpi-nota">Último: ${ultHecho ? fechaLarga(ultHecho.dia) : "—"}</p>
+      <div class="barras">${barra("Últ. año", hc12, Math.max(hc12, hc12a))}${barra("Año ant.", hc12a, Math.max(hc12, hc12a))}</div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-cab">Fuentes en línea ${ico("⌁")}</div>
+      <div class="kpi-valor">${okF}<span style="font-size:1rem;color:var(--texto-2)">/ ${fu.length}</span></div>
+      <p class="kpi-nota">en la última revisión</p>
+      <div class="barras">${["RSS", "GDELT", "Telegram"].map((t) => { const [o, n] = grupoF(t); return n ? barra(t, o, n, o < n) : ""; }).join("")}</div>
+    </article>`;
+
+  const hist = d.historico_gdelt || {};
+  $("bajada").innerHTML = `Base de datos: <b>${(geo.length).toLocaleString("es-AR")}</b> noticias geopolíticas, <b>${hechos.length}</b> hechos clave y
+    <b>${(d.incidentes_mapa || atq).length}</b> incidentes cargados desde ${fechaLarga(d.parametros.historico?.inicio || "2023-08-01")}.
+    ${hist.completo === false ? "El histórico de GDELT sigue completándose." : ""}`;
+
+  // Últimos eventos (los más recientes, de todos los orígenes)
+  const ult = d.eventos.slice().sort((x, y) => (y.fecha || y.dia).localeCompare(x.fecha || x.dia)).slice(0, 7);
+  const AV = (e) => e.origen === "hecho_clave" ? ["HC", "curado"] : e.origen === "incidente_csv" ? ["INC", "ataque"] : e.carril === "ataque" ? ["ATQ", "ataque"] : ["GEO", ""];
+  $("ultimos").innerHTML = ult.map((e) => {
+    const [txt, cls] = AV(e);
+    const cuando = e.fecha && e.fecha.length > 10 ? haceCuanto(e.fecha) : fechaLarga(e.dia);
+    return `<li><span class="avatar ${cls}">${txt}</span>
+      <div><div class="t">${enlace(e.url, e.titulo)}</div>
+        <div class="m"><span class="etq ${e.carril}">${e.carril === "geo" ? "geopolítico" : "ataque"}</span>
+          <span>${esc(e.fuente || "")}</span><span>· ${esc(ORIGEN_TXT[e.origen] || e.origen)}</span>
+          ${e.ia ? `<span class="etq" title="${esc(e.ia.justificacion)}">IA: ${esc(CAT_IA[e.ia.categoria] || e.ia.categoria)}</span>` : ""}</div></div>
+      <span class="hace">${esc(cuando)}</span></li>`;
+  }).join("") || `<li class="vacio">Sin eventos.</li>`;
+
+  dibujarMapa($("mapa-mini"), { soloFoco: false, mini: true });
+}
+
+// ---------- MAPA DE ARGENTINA ----------
+// Escala por tramos (no lineal): CABA concentra los organismos nacionales y aplastaría al resto.
+const ESCALA = ["#10201e", "#1f6b55", "#25936f", "#2ab889", "#3be0ad"];
+const TRAMOS = [[0, 0, "0"], [1, 1, "1"], [2, 3, "2–3"], [4, 9, "4–9"], [10, Infinity, "10+"]];
+const CABA = "Ciudad Autónoma de Buenos Aires";
+function conteoProvincias(soloFoco) {
+  const inc = (estado.datos.incidentes_mapa || []).filter((x) => !soloFoco || x.en_foco);
+  const c = {};
+  for (const x of inc) (c[x.provincia] ||= []).push(x);
+  return { inc, c };
+}
+function colorPara(n) {
+  return ESCALA[TRAMOS.findIndex(([a, b]) => n >= a && n <= b)];
+}
+function dibujarMapa(cont, { soloFoco, mini, sel } = {}) {
+  if (typeof MAPA_AR === "undefined") { cont.innerHTML = `<p class="vacio">Mapa no disponible.</p>`; return; }
+  const { inc, c } = conteoProvincias(soloFoco);
+  const M = MAPA_AR;
+  const caba = M.provincias.find((p) => p.nombre === CABA);
+  const p = [`<svg viewBox="-6 -6 ${M.ancho + 12} ${M.alto + 12}" role="img" aria-label="Mapa de Argentina con incidentes por provincia">`];
+  for (const pr of M.provincias) {
+    const n = (c[pr.nombre] || []).length;
+    const nombre = pr.nombre === "Islas Malvinas" ? "Islas Malvinas (Tierra del Fuego, AeIAS)" : pr.nombre;
+    p.push(`<path class="prov${sel === pr.nombre ? " sel" : ""}" data-prov="${esc(pr.nombre)}" d="${pr.d}" fill="${colorPara(n)}"><title>${esc(nombre)}: ${plural(n, "incidente", "incidentes")}</title></path>`);
+  }
+  // CABA es diminuta: se marca con un círculo y su número.
+  if (caba) {
+    const n = (c[CABA] || []).length;
+    p.push(`<circle class="marca-caba" cx="${caba.cx}" cy="${caba.cy}" r="${mini ? 9 : 8}"/>`);
+    if (n) p.push(`<circle cx="${caba.cx}" cy="${caba.cy}" r="5.5" fill="${colorPara(n)}"><title>CABA: ${plural(n, "incidente", "incidentes")}</title></circle>
+      <text class="rotulo" x="${caba.cx + 13}" y="${caba.cy + 5}">CABA · ${n}</text>`);
+  }
+  // Etiquetas de cantidad sobre las provincias con incidentes (salvo CABA).
+  for (const pr of M.provincias) {
+    const n = (c[pr.nombre] || []).length;
+    if (n && pr.nombre !== CABA) p.push(`<text class="rotulo" x="${pr.cx}" y="${pr.cy + 5}" text-anchor="middle">${n}</text>`);
+  }
+  p.push("</svg>");
+  const inferidos = inc.filter((x) => x.provincia_inferida).length;
+  cont.innerHTML = p.join("") + `<div class="mapa-leyenda"><span class="escala">${ESCALA.map((col, i) => `<span><i style="background:${col}"></i>${TRAMOS[i][2]}</span>`).join("")}</span>
+    <span>· ${plural(inc.length, "incidente", "incidentes")}${soloFoco ? " de LulzSec" : " de todos los actores"}</span>
+    ${inferidos ? `<span title="Organismos nacionales sin provincia en el texto: se ubican en la sede del Gobierno nacional">· ${inferidos} ubicados en CABA por ser organismos nacionales</span>` : ""}</div>`;
+  cont.querySelectorAll("path.prov").forEach((el) => (el.onclick = () => {
+    estado.mapaSel = el.dataset.prov;
+    if (mini) irA("mapa");
+    renderMapaGrande();
+  }));
+}
+function renderMapaGrande() {
+  const foco = !!estado.mapaFoco;
+  $("mapa-foco").classList.toggle("activo", foco); $("mapa-foco").setAttribute("aria-pressed", foco);
+  $("mapa-todos").classList.toggle("activo", !foco); $("mapa-todos").setAttribute("aria-pressed", !foco);
+  dibujarMapa($("mapa-grande"), { soloFoco: foco, sel: estado.mapaSel });
+  const { c } = conteoProvincias(foco);
+  const filas = Object.entries(c).sort((a, b) => b[1].length - a[1].length);
+  const sel = estado.mapaSel && c[estado.mapaSel] ? estado.mapaSel : null;
+  const lista = sel ? c[sel] : [];
+  $("mapa-lista").innerHTML = `
+    <table><thead><tr><th>Provincia</th><th>Incidentes</th></tr></thead><tbody>
+      ${filas.map(([prov, l]) => `<tr class="${prov === sel ? "sel" : ""}"><td><a href="#mapa" data-prov="${esc(prov)}">${esc(prov)}</a></td><td>${l.length}</td></tr>`).join("") || `<tr><td colspan="2" class="vacio">Sin incidentes.</td></tr>`}
+    </tbody></table>
+    ${sel ? `<h3>${esc(sel)}</h3><ul>${lista.sort((a, b) => b.dia.localeCompare(a.dia)).map((x) => `<li>${enlace(x.url, x.titulo)} <span class="fecha">— ${fechaLarga(x.dia)}${x.provincia_inferida ? " · ubicación inferida (organismo nacional)" : ""}</span></li>`).join("")}</ul>` : `<p class="metodologia">Elegí una provincia en el mapa o en la tabla para ver sus incidentes.</p>`}
+    <p class="metodologia">La provincia se deduce del objetivo atacado. Los organismos nacionales (ministerios, Fuerzas Armadas, RENAPER…) se ubican en la Ciudad Autónoma de Buenos Aires, sede del Gobierno nacional. Es una aproximación visual: no entra en ningún cálculo.</p>`;
+  $("mapa-lista").querySelectorAll("a[data-prov]").forEach((a) => (a.onclick = (ev) => { ev.preventDefault(); estado.mapaSel = a.dataset.prov; renderMapaGrande(); }));
+}
+
+// ---------- SOLAPA IA: reglas vs. IA ----------
+function renderIA() {
+  const d = estado.datos;
+  const comp = d.ia && d.ia.comparacion;
+  if (!d.parametros.ia_activada || !comp || !comp.clasificadas) {
+    $("ia-contenido").innerHTML = `<p class="vacio">Todavía no hay noticias clasificadas por la IA.</p>`; return;
+  }
+  const costo = Object.entries(d.ia.costo_usd_por_mes || {});
+  $("ia-contenido").innerHTML = `
+    <div class="ia-kpis">
+      <div><b>${comp.clasificadas}</b><span>noticias en vivo clasificadas</span></div>
+      <div><b>${comp.porcentaje_acuerdo} %</b><span>de acuerdo con las reglas</span></div>
+      <div><b>${comp.solo_reglas}</b><span>posibles falsos positivos de las reglas</span></div>
+      <div><b>${comp.solo_ia}</b><span>posibles falsos negativos de las reglas</span></div>
+    </div>
+    <p class="metodologia">Claude Haiku 5.5 lee cada noticia del modo en vivo (incluidas las que las reglas descartan) y la clasifica como geopolítica, ataque o no relevante.
+    La tabla muestra solo las <b>discrepancias</b> con las reglas de palabras clave, con la justificación de la IA. El semáforo no cambia con esta clasificación:
+    las discrepancias son material para revisar y ajustar las reglas. Distinta categoría (geopolítico frente a ataque): ${comp.distinta_categoria}.</p>
+    ${comp.discrepancias.length ? `<div class="tabla-scroll alta"><table><thead><tr><th>Fecha</th><th>Noticia</th><th>Reglas</th><th>IA</th><th>Justificación de la IA</th></tr></thead><tbody>
+      ${comp.discrepancias.map((x) => `<tr><td style="white-space:nowrap">${esc(x.fecha)}</td><td>${enlace(x.url, x.titulo)}<br><small>${esc(x.fuente)}</small></td>
+      <td>${CAT_IA[x.reglas] || esc(x.reglas)}</td><td>${CAT_IA[x.ia] || esc(x.ia)}<br><small>${esc(x.confianza)}</small></td><td>${esc(x.justificacion)}</td></tr>`).join("")}
+    </tbody></table></div>` : ""}
+    ${costo.length ? `<p class="metodologia">Costo estimado de la IA: ${costo.map(([m, u]) => `${esc(m)}: USD ${Number(u).toFixed(2)}`).join(" · ")}.</p>` : ""}`;
+}
+
+// ---------- INFORME DE INTELIGENCIA (ventana) ----------
 // Cita "[3]" → enlace a la fuente 3 del informe.
 function conCitas(texto, fuentes) {
   return esc(texto || "").replace(/\[(\d+)\]/g, (m, n) => {
@@ -467,49 +717,64 @@ function conCitas(texto, fuentes) {
     return f && f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" title="${esc(f.titulo)}">[${n}]</a>` : m;
   });
 }
-function renderInforme() {
-  const d = estado.datos;
-  const inf = d.informe_ia;
-  const comp = d.ia && d.ia.comparacion;
-  if (!inf && !comp) return;
-  $("informe-ia").hidden = false;
-  let html = "";
-  if (inf) {
-    const f = inf.fuentes || [];
-    const citadas = f.filter((x) => x.citada);
-    html += `<div class="informe">
-      <div class="alerta-cab"><span class="insignia ${esc(inf.nivel)}">${NIVEL_TXT[inf.nivel] || esc(inf.nivel)}</span>
-        <span class="fecha">${fechaLarga(inf.fecha)} · ${esc(inf.modelo)} · confianza analítica ${esc(inf.confianza_analitica)}</span></div>
-      <h3>${esc(inf.titulo)}</h3>
-      <p class="bluf"><b>Resumen ejecutivo.</b> ${conCitas(inf.resumen_ejecutivo, f)}</p>
-      <p><b>Contexto geopolítico.</b> ${conCitas(inf.contexto_geopolitico, f)}</p>
-      <p><b>Actividad observada.</b> ${conCitas(inf.actividad_observada, f)}</p>
-      ${(inf.tecnicas_mitre || []).length ? `<p><b>Técnicas MITRE ATT&amp;CK.</b> ${inf.tecnicas_mitre.map((t) =>
-        `${esc(t.id)} · ${esc(t.nombre)} <small>(${t.observada ? "observada en la ventana" : "historial del actor"})</small>`).join("; ")}</p>` : ""}
-      <p><b>Evaluación.</b> ${conCitas(inf.evaluacion, f)}</p>
-      <p><small>Confianza ${esc(inf.confianza_analitica)}: ${esc(inf.motivo_confianza)}</small></p>
-      ${(inf.recomendaciones || []).length ? `<p><b>Recomendaciones</b></p><ul>${inf.recomendaciones.map((r) => `<li>${conCitas(r, f)}</li>`).join("")}</ul>` : ""}
-      <details><summary>Fuentes (${citadas.length} citadas de ${f.length} provistas)</summary>
-        <ol>${f.map((x) => `<li value="${x.n}"${x.citada ? "" : ' class="vacio"'}>${enlace(x.url, x.titulo)} <small>· ${esc(x.fuente)} · ${esc(x.fecha)} · ${esc(x.tipo)}</small></li>`).join("")}</ol>
-      </details>
-      <p><small>Informe generado automáticamente con IA a partir de las fuentes listadas. Mide coincidencia temporal, no atribución; requiere revisión del analista.</small></p>
-    </div>`;
-  }
-  if (comp && comp.clasificadas) {
-    html += `<details${inf ? "" : " open"}><summary><b>Reglas vs. IA</b> · ${comp.clasificadas} noticias en vivo clasificadas · acuerdo ${comp.porcentaje_acuerdo} %</summary>
-      <p>Coinciden en ${comp.coinciden}. Las reglas aceptan y la IA no: <b>${comp.solo_reglas}</b> (posibles falsos positivos de las reglas).
-      La IA acepta y las reglas no: <b>${comp.solo_ia}</b> (posibles falsos negativos). Distinta categoría: ${comp.distinta_categoria}.</p>
-      ${comp.discrepancias.length ? `<div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Noticia</th><th>Reglas</th><th>IA</th><th>Justificación de la IA</th></tr></thead><tbody>
-        ${comp.discrepancias.map((x) => `<tr><td style="white-space:nowrap">${esc(x.fecha)}</td><td>${enlace(x.url, x.titulo)}<br><small>${esc(x.fuente)}</small></td>
-        <td>${CAT_IA[x.reglas] || esc(x.reglas)}</td><td>${CAT_IA[x.ia] || esc(x.ia)}<br><small>${esc(x.confianza)}</small></td><td>${esc(x.justificacion)}</td></tr>`).join("")}
-      </tbody></table></div>` : ""}
-    </details>`;
-  }
-  if (d.ia && d.ia.costo_usd_por_mes) {
-    const meses = Object.entries(d.ia.costo_usd_por_mes);
-    if (meses.length) html += `<p><small>Costo estimado de la IA: ${meses.map(([m, u]) => `${esc(m)}: USD ${Number(u).toFixed(2)}`).join(" · ")}</small></p>`;
-  }
-  $("informe-contenido").innerHTML = html;
+function htmlInforme(inf) {
+  const f = inf.fuentes || [];
+  const citadas = f.filter((x) => x.citada);
+  const sec = (t) => `<p class="seccion">${t}</p>`;
+  return `<article class="informe">
+    <div class="alerta-cab"><span class="insignia ${esc(inf.nivel)}">${NIVEL_TXT[inf.nivel] || esc(inf.nivel)}</span>
+      <span class="fecha">${fechaLarga(inf.fecha)} · ${esc(inf.modelo)} · confianza analítica ${esc(inf.confianza_analitica)}</span></div>
+    <h3>${esc(inf.titulo)}</h3>
+    ${sec("Resumen ejecutivo")}<p class="bluf">${conCitas(inf.resumen_ejecutivo, f)}</p>
+    ${sec("Contexto geopolítico")}<p>${conCitas(inf.contexto_geopolitico, f)}</p>
+    ${sec("Actividad observada")}<p>${conCitas(inf.actividad_observada, f)}</p>
+    ${(inf.tecnicas_mitre || []).length ? `${sec("Técnicas MITRE ATT&amp;CK")}<ul>${inf.tecnicas_mitre.map((t) =>
+      `<li><b>${esc(t.id)}</b> · ${esc(t.nombre)} <small>(${t.observada ? "observada en la ventana" : "historial del actor"})</small></li>`).join("")}</ul>` : ""}
+    ${sec("Evaluación")}<p>${conCitas(inf.evaluacion, f)}</p>
+    <p><b>Confianza ${esc(inf.confianza_analitica)}:</b> ${esc(inf.motivo_confianza)}</p>
+    ${(inf.recomendaciones || []).length ? `${sec("Recomendaciones")}<ul>${inf.recomendaciones.map((r) => `<li>${conCitas(r, f)}</li>`).join("")}</ul>` : ""}
+    ${sec(`Fuentes (${citadas.length} citadas de ${f.length} provistas)`)}
+    <ol>${f.map((x) => `<li value="${x.n}"${x.citada ? "" : ' class="vacio"'}>${enlace(x.url, x.titulo)} <small>· ${esc(x.fuente)} · ${esc(x.fecha)} · ${esc(x.tipo)}</small></li>`).join("")}</ol>
+    <p class="pie">Informe generado automáticamente con IA a partir de las fuentes listadas. Mide coincidencia temporal, no atribución; requiere revisión del analista.
+    Monitor Ciber-Geopolítico · Argentina (TFM, Máster en Cyber Threat Intelligence, KSchool). Periodo de vigilancia: ${esc(inf.periodo || "—")}.</p>
+  </article>`;
+}
+function abrirInforme() {
+  const inf = estado.datos.informe_ia;
+  $("inf-descargar").disabled = $("inf-imprimir").disabled = !inf;
+  $("informe-contenido").innerHTML = inf ? htmlInforme(inf)
+    : `<p class="vacio">No hay un informe vigente. Sonnet redacta el informe cuando el semáforo está en amarillo o rojo; hoy el nivel es ${NIVEL_TXT[estado.datos.actual.nivel].toLowerCase()}.</p>`;
+  $("dlg-informe").showModal();
+  $("informe-contenido").scrollTop = 0;
+}
+// Documento autónomo (tema claro, listo para imprimir) para descargar o imprimir.
+function documentoInforme() {
+  const inf = estado.datos.informe_ia;
+  const css = `body{font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;max-width:780px;margin:32px auto;padding:0 20px}
+    h1{font-size:13px;letter-spacing:.14em;color:#0b7a5c;margin:0 0 4px;text-transform:uppercase}
+    h3{font-size:22px;line-height:1.3;margin:8px 0 12px}.seccion{font-size:11px;letter-spacing:.14em;color:#0b7a5c;text-transform:uppercase;margin:20px 0 2px;font-weight:700}
+    .bluf{background:#eef8f4;border-left:3px solid #0b7a5c;padding:10px 14px}.insignia{font-size:11px;font-weight:800;padding:1px 9px;border-radius:99px;border:1px solid #111;text-transform:uppercase}
+    .fecha{color:#555;font-size:13px}.vacio{color:#777}.pie{color:#666;font-size:12px;border-top:1px solid #ddd;padding-top:10px;margin-top:20px}a{color:#0b5fa5}small{color:#555}
+    @media print{body{margin:0}a{color:#111}}`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(inf.titulo)}</title><style>${css}</style></head>
+    <body><h1>Informe de inteligencia · Monitor Ciber-Geopolítico AR</h1>${htmlInforme(inf)}</body></html>`;
+}
+function descargarInforme() {
+  const inf = estado.datos.informe_ia; if (!inf) return;
+  const blob = new Blob([documentoInforme()], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `informe_inteligencia_${inf.fecha}_${inf.nivel}.html`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function imprimirInforme() {
+  if (!estado.datos.informe_ia) return;
+  const fr = document.createElement("iframe");
+  fr.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
+  document.body.appendChild(fr);
+  fr.srcdoc = documentoInforme();
+  fr.onload = () => { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(() => fr.remove(), 1000); };
 }
 
 iniciar();
