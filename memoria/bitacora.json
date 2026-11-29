@@ -349,6 +349,12 @@
       "tipo": "IA",
       "titulo": "Fase 2 implementada y activada (Haiku + Sonnet)",
       "detalle": "El autor cargó crédito en la API de Claude (USD 5, sin recarga automática) y guardó la clave como secreto de GitHub. Se implementó la Fase 2: Claude Haiku 5.5 clasifica cada noticia en vivo una sola vez para compararla con las reglas (el semáforo no cambia) y Claude Sonnet 5.5 redacta un informe de inteligencia con fuentes numeradas cuando hay alerta (amarillo o rojo), que solo se renueva si cambia la situación. Se registran los tokens y la web muestra el costo del mes. 8 pruebas nuevas con la API simulada. Una simulación con los datos reales estimó unos USD 0,03 para la primera revisión."
+    },
+    {
+      "fecha": "28/11/2026",
+      "tipo": "IA",
+      "titulo": "Primera revisión con IA y corrección del informe",
+      "detalle": "El autor aprobó la Fase 2 y el informe también en amarillo. Haiku clasificó las 62 noticias en vivo: 62,9 % de acuerdo con las reglas, 6 posibles falsos positivos y 17 posibles falsos negativos de las reglas, ninguna discrepancia de categoría; costo USD 0,006. El informe de Sonnet falló (HTTP 400: Sonnet 5.5 no admite el uso forzado de herramientas); la revisión continuó sin interrupciones. Se cambió a herramienta strict con tool_choice auto."
     }
   ]
 }

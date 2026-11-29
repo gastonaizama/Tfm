@@ -22,9 +22,26 @@ class ErrorIA(Exception):
     """Falla de la API (sin clave, error HTTP, respuesta inesperada)."""
 
 
+def _estricta(esquema):
+    """Marca cada objeto del esquema con additionalProperties: false (requisito de las herramientas strict)."""
+    if isinstance(esquema, dict):
+        esquema = {k: _estricta(v) for k, v in esquema.items()}
+        if esquema.get("type") == "object":
+            esquema["additionalProperties"] = False
+    elif isinstance(esquema, list):
+        esquema = [_estricta(v) for v in esquema]
+    return esquema
+
+
 def llamar_herramienta(modelo: str, sistema: str, mensaje: str, herramienta: dict,
-                       max_tokens: int = 4000, tarea: str = "", reintentos: int = 2) -> dict:
-    """Envía un mensaje y devuelve el JSON con el que Claude llenó la herramienta."""
+                       max_tokens: int = 4000, tarea: str = "", reintentos: int = 2,
+                       forzar: bool = True, esfuerzo: str | None = None) -> dict:
+    """Envía un mensaje y devuelve el JSON con el que Claude llenó la herramienta.
+
+    forzar=True: tool_choice forzado (Haiku 5.5). Sonnet 5.5 rechaza el uso forzado de
+    herramientas: con forzar=False se usa tool_choice "auto" con la herramienta en modo
+    strict (el esquema se cumple siempre) y el pedido explícito de usarla en el mensaje.
+    """
     clave = os.environ.get("ANTHROPIC_API_KEY")
     if not clave:
         raise ErrorIA("falta ANTHROPIC_API_KEY")
@@ -36,6 +53,11 @@ def llamar_herramienta(modelo: str, sistema: str, mensaje: str, herramienta: dic
         "tools": [herramienta],
         "tool_choice": {"type": "tool", "name": herramienta["name"]},
     }
+    if not forzar:
+        cuerpo["tools"] = [{**herramienta, "strict": True, "input_schema": _estricta(herramienta["input_schema"])}]
+        cuerpo["tool_choice"] = {"type": "auto"}
+    if esfuerzo:
+        cuerpo["output_config"] = {"effort": esfuerzo}
     cabeceras = {"x-api-key": clave, "anthropic-version": VERSION_API, "content-type": "application/json"}
     ultimo = None
     for intento in range(reintentos + 1):
@@ -50,7 +72,7 @@ def llamar_herramienta(modelo: str, sistema: str, mensaje: str, herramienta: dic
                 for bloque in datos.get("content", []):
                     if bloque.get("type") == "tool_use" and bloque.get("name") == herramienta["name"]:
                         return bloque.get("input", {})
-                raise ErrorIA("la respuesta no trae la herramienta esperada")
+                raise ErrorIA(f"la respuesta no trae la herramienta esperada (stop_reason: {datos.get('stop_reason')})")
             ultimo = f"HTTP {r.status_code}: {r.text[:300]}"
             # 429 (límite), 5xx y 529 (sobrecarga) se reintentan; el resto es un error definitivo.
             if r.status_code not in (429, 500, 502, 503, 504, 529):
