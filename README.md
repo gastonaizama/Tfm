@@ -118,7 +118,7 @@ Tfm/
 │   ├── historico.py               ← modo histórico
 │   ├── mitre.py                   ← catálogo ATT&CK
 │   ├── procesar.py                ← proceso completo
-│   └── ia/                        ← FASE 2 (preparada, desactivada)
+│   └── ia/                        ← FASE 2 (IA: Haiku clasifica, Sonnet informa)
 ├── web/                       ← la página (HTML + CSS + JavaScript, sin librerías)
 │   └── datos.json                 ← resultado que lee la página (se genera solo)
 ├── tests/test_reglas.py       ← pruebas automáticas de las reglas
@@ -195,15 +195,21 @@ python -m http.server -d web 8000  # abrir http://localhost:8000
 
 ---
 
-## 7. Fase 2: inteligencia artificial (preparada, no implementada)
+## 7. Fase 2: inteligencia artificial (activa desde el 28/11/2026)
 
-La estructura ya está lista en `monitor/ia/`:
-- **Claude Haiku 5.5** (`claude-haiku-5-5`) clasificará cada noticia en cada revisión, en lugar de las palabras clave o junto con ellas.
-- **Claude Sonnet 5.5** (`claude-sonnet-5-5`) redactará un informe de inteligencia **solo cuando haya alerta**, para controlar el costo. El informe aparecerá en la página debajo del semáforo.
+El código está en `monitor/ia/`:
+- **Claude Haiku 5.5** (`claude-haiku-5-5`) clasifica cada noticia nueva del modo en vivo (una sola vez, en lotes de 20). **No cambia el semáforo**: se usa para comparar con las reglas. La página muestra el porcentaje de acuerdo y cada discrepancia con la justificación de la IA.
+- **Claude Sonnet 5.5** (`claude-sonnet-5-5`) redacta un informe de inteligencia cuando hay alerta (amarillo o rojo). Solo vuelve a redactarlo si cambia la situación (un nuevo detonante o ataque). Cada afirmación cita una fuente numerada; los enlaces salen siempre de los datos de la plataforma, nunca del modelo.
+- Archivos que genera: `datos/ia_clasificaciones.json` (caché), `datos/ia_informes.json` (todos los informes) y `datos/ia_uso.json` (tokens usados; la página muestra el costo estimado del mes).
 
-Para activarla cuando esté implementada:
-1. *Settings → Secrets and variables → Actions → New repository secret*, con nombre `ANTHROPIC_API_KEY` y como valor la clave. **La clave nunca se escribe en el código.**
-2. En `config/config.json` cambiar `"ia": { "activada": true }`.
+Configuración (`config/config.json` → `ia`):
+- `activada`: interruptor general.
+- `generar_informe_solo_en_rojo`: `false` = informe en amarillo y rojo; `true` = solo en rojo.
+
+Para replicarlo:
+1. Crear una API key en la Claude Console y cargar crédito.
+2. *Settings → Secrets and variables → Actions → New repository secret*, con nombre `ANTHROPIC_API_KEY` y como valor la clave. **La clave nunca se escribe en el código.**
+3. Si falta la clave o la API falla, la revisión continúa igual que en la Fase 1.
 
 ---
 

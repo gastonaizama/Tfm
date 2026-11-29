@@ -165,3 +165,9 @@ table.comparacion th[rowspan] { vertical-align: top; text-align: left; }
   .perfil { grid-template-columns: 1fr; gap: 2px; }
   .perfil dd { margin-bottom: 8px; }
 }
+
+/* Informe de inteligencia (IA) */
+.informe h3 { margin: 8px 0 6px; font-size: 1.05rem; }
+.informe p { margin: 6px 0; line-height: 1.5; }
+.informe .bluf { padding: 8px 10px; border-left: 3px solid var(--acento); background: var(--fondo); }
+.informe ol { padding-left: 22px; }

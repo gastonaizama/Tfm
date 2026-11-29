@@ -462,6 +462,7 @@ add(
     ["D34", "Canales públicos de Telegram de los grupos como fuente de reclamos", "El hacktivismo se anuncia en Telegram"],
     ["D35", "Detonantes curados, ventana de 21 días y validación por tramos", "Reducir el ruido de las ventanas encadenadas"],
     ["D36", "Plataforma centrada en LulzSec; otros actores solo como comparación", "Decisión del autor sobre el alcance"],
+    ["D37", "Informe de la IA también en amarillo, con caché por situación", "Alerta temprana con informe, sin multiplicar el costo"],
   ], [1100, 4600, 3938]),
 );
 
@@ -471,7 +472,7 @@ add(
   H2("13.1. Estado"),
   V("**Fase 1 completa y en producción** en https://gastonaizama.github.io/Tfm/."),
   V("Revisión automática cada 6 horas; histórico de GDELT descargándose por partes."),
-  V("Fase 2 preparada (carpeta `monitor/ia/`, interruptor en la configuración y lugar para el secreto), sin implementar."),
+  V("**Fase 2 activada el 28/11/2026** (capítulo 16): Claude Haiku 5.5 clasifica las noticias en vivo y Claude Sonnet 5.5 redacta el informe de inteligencia cuando hay alerta."),
   H2("13.2. Tareas pendientes del autor"),
   N("**Cargar los ataques conocidos**: **hecho el 14/10/2026** (13 incidentes en `datos/incidentes_historicos.csv`). Queda ampliarlo para el período extendido.", "numeros5"),
   N("**Verificar los 8 hechos clave:** confirmar fechas, completar `fuente_url` y marcar `verificado = si`.", "numeros5"),
@@ -481,7 +482,7 @@ add(
   H2("13.3. Próximos pasos propuestos"),
   V("**Evaluación del modelo:** proporción de ataques ocurridos dentro de ventanas de vigilancia, días de anticipación entre detonante y ataque, y alertas sin ataques posteriores."),
   V("**Análisis de sensibilidad:** hecho (ventanas de 3 a 30 días, detonantes automáticos frente a curados, tramos de calibración y validación; sección 15.5). Queda repetirlo cuando aparezcan ataques de LulzSec en el tramo de validación."),
-  V("**Fase 2:** clasificación con Claude Haiku 5.5, informe de inteligencia con Claude Sonnet 5.5 y comparación con las reglas de la Fase 1."),
+  V("**Fase 2:** analizar la comparación reglas vs. IA cuando haya un volumen suficiente de noticias clasificadas y revisar manualmente las discrepancias (capítulo 16)."),
 );
 
 // 14. Incidentes candidatos
@@ -637,6 +638,29 @@ add(
   P("A pedido del autor, el período histórico se extendió a **01/08/2023 – 11/10/2026** (el día anterior al inicio del monitoreo en vivo). El caso de estudio original se mantiene como período predefinido en la página. La descarga de GDELT conserva lo ya obtenido y pasa de 196 a 623 tramos, por lo que tardará varios días más en completarse."),
   ...figura("web_periodo_completo.png", "Vista del período completo (agosto 2023 – hoy) con los incidentes cargados y la descarga de GDELT todavía en curso."),
   ...figura("web_linea_caso.png", "Línea de tiempo del caso de estudio (ago 2023 – jul 2024): ventanas amarillas, períodos en rojo e incidentes cargados (rombos)."),
+);
+
+// 16. Fase 2: inteligencia artificial
+add(
+  H1("16. Fase 2: inteligencia artificial"),
+  P("El 28/11/2026, con el crédito de la API de Claude cargado por el autor (USD 5, sin recarga automática) y la clave guardada como secreto de GitHub (`ANTHROPIC_API_KEY`), se implementó y activó la Fase 2. La integración tiene dos piezas, conectadas por un único punto (`monitor/ia/integracion.py`): si la IA está desactivada, falta la clave o la API falla, la revisión continúa igual que en la Fase 1."),
+  H2("16.1. Clasificación con Claude Haiku 5.5"),
+  V("**Qué clasifica:** todas las noticias del modo en vivo que mencionan a Argentina y algún término geopolítico o cibernético, **incluidas las que las reglas descartan**. Así se miden discrepancias en los dos sentidos."),
+  V("**Categorías:** geopolítico, ataque o no relevante; además, si es un hecho detonante, si informa un ataque contra Argentina, grupos, técnicas MITRE, confianza y una justificación breve."),
+  V("**Salida estructurada:** el modelo responde llenando una herramienta con un esquema JSON fijo (*tool use* forzado), que luego se valida."),
+  V("**Costo controlado:** cada noticia se clasifica una sola vez (caché en `datos/ia_clasificaciones.json`), en lotes de 20."),
+  V("**El semáforo no cambia** con la IA (decisión D25): la clasificación se usa para la comparación **reglas vs. IA**, que la página muestra con el porcentaje de acuerdo, los posibles falsos positivos y falsos negativos de las reglas, y la justificación de cada discrepancia."),
+  H2("16.2. Informe de inteligencia con Claude Sonnet 5.5"),
+  V("**Cuándo:** con el semáforo en amarillo o rojo (decisión D37). El diseño original preveía solo rojo; se extendió al amarillo para que la alerta temprana venga acompañada de su informe, y como el informe se reutiliza mientras la situación no cambie, el costo apenas varía. Se vuelve a redactar solo si cambia la situación (un nuevo detonante o un nuevo ataque). Para volver a «solo rojo» basta con poner `generar_informe_solo_en_rojo` en `true`."),
+  V("**Estructura:** título, resumen ejecutivo (BLUF), contexto geopolítico, actividad observada, técnicas MITRE (observadas o del historial del actor), evaluación con lenguaje probabilístico estimativo, confianza analítica y su motivo, y recomendaciones."),
+  V("**Control de alucinaciones (prompt engineering):** el modelo recibe una lista **numerada** de fuentes (hechos clave, ataques de la ventana, noticias geopolíticas e historial del actor) y debe citar cada afirmación con su número. La lista de fuentes del informe se arma desde los datos propios de la plataforma, **nunca con enlaces escritos por el modelo**, y las citas a números inexistentes se descartan. Las instrucciones exigen usar solo la información provista, decir explícitamente si no hay ataques y recordar que el monitor mide coincidencia temporal, no atribución."),
+  V("Todos los informes quedan archivados en `datos/ia_informes.json` para su análisis en esta memoria."),
+  H2("16.3. Costo"),
+  P("Cada llamada registra los tokens usados (`datos/ia_uso.json`) y la página muestra el costo estimado del mes con los precios oficiales (Haiku 5.5: USD 0,10 por millón de tokens de entrada y USD 0,50 de salida; Sonnet 5.5: USD 2 y USD 10). La estimación previa era de **menos de USD 2 por mes**; una simulación con las 62 noticias del almacén en vivo y un informe dio unos **USD 0,03** para la primera revisión, que es la más cara porque clasifica todo lo acumulado."),
+  H2("16.4. Pruebas"),
+  P("Se agregaron 8 pruebas automáticas (`tests/test_ia.py`) con la API **simulada**, sin llamadas reales ni costo: caché de la clasificación, normalización de respuestas fuera del esquema, tolerancia a fallas de la API, reutilización del informe cuando la situación no cambia, fuentes tomadas solo de los datos propios, regla «solo en rojo» y cálculo del costo."),
+  H2("16.5. Primeros resultados"),
+  P("Pendiente: la primera revisión con la IA activa coincide con la ventana abierta por el hecho clave HC-017 (11/11 – 2/12/2026). Su informe y la comparación reglas vs. IA se incorporarán en esta sección."),
 );
 
 // Anexo A: bitácora

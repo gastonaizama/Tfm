@@ -221,12 +221,20 @@ Formato de cada decisión: **contexto → decisión → motivo → alternativas 
 - **Comparación:** a propuesta del asistente, y con acuerdo del autor, los ataques de otros actores no se borran: se usan en la evaluación como **grupo de comparación** (otros hacktivistas, cibercriminales, desconocidos). Sin él no se puede distinguir una razón alta de la casualidad.
 - **Consecuencia:** el grupo foco tiene 4 ataques verificados (INC-002, INC-004, INC-005 e INC-006, LulzSec Muslims, todos de 2024). INC-020 (campaña hacktivista sin nombre contra la Cancillería) pasa al grupo "otros hacktivistas".
 
-## F. Fase 2 (diseño previsto)
+## F. Fase 2 (implementada el 28/11/2026)
 
 ### D25. Modelos y contrato de datos de la IA
 - **Clasificación:** Claude Haiku 5.5 (`claude-haiku-5-5`), por su bajo costo y latencia, para procesar todas las noticias en cada revisión. Devolverá los mismos campos que el clasificador de reglas (`carril`, `puntaje`, `tecnicas`, `grupos`), más `confianza` y `justificacion`. Así se puede **comparar** con las reglas (evaluación A/B en la memoria) y el semáforo no cambia.
 - **Informe:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), solo cuando el nivel es rojo (configurable), para controlar el costo. Tendrá la estructura de un informe de inteligencia: BLUF, contexto, actividad observada, TTP, evaluación con lenguaje probabilístico estimativo, recomendaciones y fuentes.
 - **Punto de integración único:** `monitor/ia/integracion.py`. Si `ia.activada` es `false`, o falta el secreto, la plataforma funciona exactamente igual que en la Fase 1.
+
+### D37. Implementación de la Fase 2
+- **Qué clasifica Haiku:** el almacén del modo en vivo (`datos/noticias_vivo.json`), que incluye noticias que las reglas luego descartan. Así la comparación mide posibles falsos positivos y falsos negativos de las reglas. Cada noticia se clasifica una sola vez (caché por URL).
+- **Salida estructurada:** *tool use* forzado con esquema JSON; las respuestas se validan y normalizan.
+- **Informe en amarillo y rojo:** el diseño original (D25) preveía solo rojo. Se extendió al amarillo para que la alerta temprana tenga su informe. El informe se guarda con una clave (periodo + nivel + detonantes + ataques) y no se vuelve a pedir mientras no cambie, así que el costo casi no varía. Configurable con `generar_informe_solo_en_rojo`.
+- **Anti-alucinación:** fuentes numeradas, citas obligatorias por número, lista de fuentes armada desde los datos propios (nunca enlaces del modelo) y descarte de citas a números inexistentes.
+- **Tolerancia a fallas:** cualquier error de la API se registra y la revisión continúa; lo no clasificado se reintenta en la siguiente revisión.
+- **Costo:** se registran los tokens de cada llamada (`datos/ia_uso.json`) y la web muestra el costo estimado del mes.
 
 ---
 
