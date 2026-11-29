@@ -65,6 +65,11 @@
       "version": "0.12",
       "fecha": "28/11/2026",
       "cambios": "Fase 2: clasificación con Claude Haiku 5.5, informe de inteligencia con Claude Sonnet 5.5 y comparación reglas vs. IA en la página."
+    },
+    {
+      "version": "0.13",
+      "fecha": "28/11/2026",
+      "cambios": "Primer informe de inteligencia real generado por la IA (sección 16.5)."
     }
   ],
   "eventos": [
@@ -355,6 +360,12 @@
       "tipo": "IA",
       "titulo": "Primera revisión con IA y corrección del informe",
       "detalle": "El autor aprobó la Fase 2 y el informe también en amarillo. Haiku clasificó las 62 noticias en vivo: 62,9 % de acuerdo con las reglas, 6 posibles falsos positivos y 17 posibles falsos negativos de las reglas, ninguna discrepancia de categoría; costo USD 0,006. El informe de Sonnet falló (HTTP 400: Sonnet 5.5 no admite el uso forzado de herramientas); la revisión continuó sin interrupciones. Se cambió a herramienta strict con tool_choice auto."
+    },
+    {
+      "fecha": "28/11/2026",
+      "tipo": "IA",
+      "titulo": "Primer informe de inteligencia real (Sonnet, amarillo)",
+      "detalle": "Con el modo de llamada corregido, Sonnet redactó el primer informe del periodo abierto por HC-017: cita 19 de 21 fuentes, dice explícitamente que no hay ataques de LulzSec en la ventana, presenta las técnicas MITRE como historial del actor, usa lenguaje estimativo y asigna confianza baja con su motivo. Costo de la llamada: USD 0,026; total de la IA en noviembre: USD 0,03."
     }
   ]
 }

@@ -472,7 +472,7 @@ add(
   H2("13.1. Estado"),
   V("**Fase 1 completa y en producción** en https://gastonaizama.github.io/Tfm/."),
   V("Revisión automática cada 6 horas; histórico de GDELT descargándose por partes."),
-  V("**Fase 2 activada el 28/11/2026** (capítulo 16): Claude Haiku 5.5 clasifica las noticias en vivo y Claude Sonnet 5.5 redacta el informe de inteligencia cuando hay alerta."),
+  V("**Fase 2 activada el 28/11/2026** (capítulo 16): Claude Haiku 5.5 clasifica las noticias en vivo y Claude Sonnet 5.5 redacta el informe de inteligencia cuando hay alerta. Primer informe real: 28/11/2026, nivel amarillo."),
   H2("13.2. Tareas pendientes del autor"),
   N("**Cargar los ataques conocidos**: **hecho el 14/10/2026** (13 incidentes en `datos/incidentes_historicos.csv`). Queda ampliarlo para el período extendido.", "numeros5"),
   N("**Verificar los 8 hechos clave:** confirmar fechas, completar `fuente_url` y marcar `verificado = si`.", "numeros5"),
@@ -671,7 +671,13 @@ add(
   ], [6500, 3138]),
   V("**Falsos positivos de las reglas:** son sobre todo columnas de opinión o notas de perfil que nombran a la AMIA o a Irán sin un hecho nuevo (por ejemplo, una columna sobre la causa AMIA o el perfil de una influencer iraní)."),
   V("**Falsos negativos de las reglas:** la IA reconoce hechos geopolíticos que no alcanzan el puntaje de las palabras clave, como la firma de un memorándum de Defensa para comprar armamento israelí (6/11/2026) o el reconocimiento israelí a las víctimas de los atentados en Buenos Aires (26/11/2026). También marca como geopolíticas noticias dudosas para el caso (por ejemplo, las votaciones de la ONU para secretario general), lo que muestra que sus discrepancias deben revisarse una por una."),
-  V("**Informe de Sonnet:** la primera llamada falló con un error de la API (HTTP 400): Sonnet 5.5 no admite el uso forzado de herramientas. La falla quedó registrada, la revisión siguió sin interrupciones y se corrigió el modo de llamada (sección 16.1). El primer informe se incorporará aquí."),
+  V("**Informe de Sonnet:** la primera llamada falló con un error de la API (HTTP 400): Sonnet 5.5 no admite el uso forzado de herramientas. La falla quedó registrada, la revisión siguió sin interrupciones y se corrigió el modo de llamada (sección 16.1)."),
+  P("**Primer informe de inteligencia (28/11/2026, nivel amarillo).** Tras la corrección, Sonnet redactó el primer informe real (figura). Puntos a destacar para la evaluación:"),
+  V("**Citas:** 19 de las 21 fuentes provistas aparecen citadas; todas las afirmaciones sobre hechos llevan su número y los enlaces provienen de los datos de la plataforma."),
+  V("**Sin invenciones sobre la actividad:** el informe dice explícitamente que no hay ataques ni reclamos de LulzSec en la ventana y marca las técnicas MITRE como «historial del actor», no como observadas."),
+  V("**Criterio analítico:** usa lenguaje estimativo («es posible», «poco probable»), asigna confianza **baja** y la justifica (sin actividad en la ventana, historial limitado a 2024 con reivindicaciones no confirmadas), recuerda que el monitor mide coincidencia temporal y no atribución, y señala como irrelevantes dos notas (una columna de opinión y un perfil) que la IA de clasificación también había descartado."),
+  V("**Costo:** una llamada a Sonnet (unos 4.000 tokens de entrada y 1.800 de salida, USD 0,026). El total de la IA en noviembre de 2026 fue de **USD 0,03**."),
+  ...figura("web_informe_ia.png", "Primer informe de inteligencia generado por Claude Sonnet 5.5 (28/11/2026, semáforo amarillo), con las citas enlazadas a sus fuentes y la comparación reglas vs. IA.", 520),
   nota("**Lectura:** la comparación es preliminar (62 noticias de siete semanas). Ninguna discrepancia es de categoría (geo frente a ataque): todas son sobre si la noticia es relevante o no. El semáforo no cambia con la IA; estas discrepancias son material para ajustar las palabras clave y para la discusión de la memoria."),
 );
 
