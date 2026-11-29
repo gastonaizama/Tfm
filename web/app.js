@@ -423,7 +423,7 @@ function renderTabla() {
   $("tabla").querySelector("tbody").innerHTML = evs.map((e) => `<tr>
     <td style="white-space:nowrap">${e.dia}</td><td>${e.carril === "geo" ? "Geopolítico" : "Ataque"}</td>
     <td>${enlace(e.url, e.titulo)}</td><td>${esc(e.fuente)}<br><small>${ORIGEN_TXT[e.origen] || e.origen}</small></td>
-    <td>${(e.tecnicas || []).join(", ")}</td></tr>`).join("") || `<tr><td colspan="5" class="vacio">Sin eventos en el periodo.</td></tr>`;
+    <td>${(e.tecnicas || []).join(", ")}</td><td>${celdaIA(e.ia)}</td></tr>`).join("") || `<tr><td colspan="6" class="vacio">Sin eventos en el periodo.</td></tr>`;
 }
 
 // ---------- fuentes, metodología e informe IA ----------
@@ -450,13 +450,66 @@ function renderMetodologia() {
   alertas informativas para evaluar el modelo.</p>
   <p><b>Histórico de GDELT:</b> ${h.completo ? "completo" : "descarga en curso (avanza por partes en cada revisión)"} ·
   ${h.articulos || 0} artículos · ${h.tramos_descargados || 0} tramos descargados${h.tramos_saturados ? ` (${h.tramos_saturados} saturados: pueden faltar artículos)` : ""}.</p>
-  <p>Clasificación por reglas de palabras clave (Fase 1). IA: ${p.ia_activada ? "activada" : "no activada (Fase 2 pendiente)"}.</p>`;
+  <p>Clasificación por reglas de palabras clave. ${p.ia_activada
+    ? `IA activada: <b>Claude Haiku 5.5</b> clasifica cada noticia nueva para compararla con las reglas (el semáforo no cambia) y
+      <b>Claude Sonnet 5.5</b> redacta el informe de inteligencia cuando hay alerta.`
+    : "IA no activada."}</p>`;
+}
+const CAT_IA = { geo: "Geopolítico", ataque: "Ataque", ninguna: "No relevante" };
+function celdaIA(ia) {
+  if (!ia) return `<span class="vacio">—</span>`;
+  return `<span title="${esc(ia.justificacion)}">${CAT_IA[ia.categoria] || esc(ia.categoria)}${ia.es_detonante ? " · detonante" : ""}<br><small>confianza ${esc(ia.confianza)}</small></span>`;
+}
+// Cita "[3]" → enlace a la fuente 3 del informe.
+function conCitas(texto, fuentes) {
+  return esc(texto || "").replace(/\[(\d+)\]/g, (m, n) => {
+    const f = fuentes.find((x) => x.n === Number(n));
+    return f && f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" title="${esc(f.titulo)}">[${n}]</a>` : m;
+  });
 }
 function renderInforme() {
-  const inf = estado.datos.informe_ia;
-  if (!inf) return;
+  const d = estado.datos;
+  const inf = d.informe_ia;
+  const comp = d.ia && d.ia.comparacion;
+  if (!inf && !comp) return;
   $("informe-ia").hidden = false;
-  $("informe-contenido").innerHTML = Object.entries(inf).map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(typeof v === "string" ? v : JSON.stringify(v))}</p>`).join("");
+  let html = "";
+  if (inf) {
+    const f = inf.fuentes || [];
+    const citadas = f.filter((x) => x.citada);
+    html += `<div class="informe">
+      <div class="alerta-cab"><span class="insignia ${esc(inf.nivel)}">${NIVEL_TXT[inf.nivel] || esc(inf.nivel)}</span>
+        <span class="fecha">${fechaLarga(inf.fecha)} · ${esc(inf.modelo)} · confianza analítica ${esc(inf.confianza_analitica)}</span></div>
+      <h3>${esc(inf.titulo)}</h3>
+      <p class="bluf"><b>Resumen ejecutivo.</b> ${conCitas(inf.resumen_ejecutivo, f)}</p>
+      <p><b>Contexto geopolítico.</b> ${conCitas(inf.contexto_geopolitico, f)}</p>
+      <p><b>Actividad observada.</b> ${conCitas(inf.actividad_observada, f)}</p>
+      ${(inf.tecnicas_mitre || []).length ? `<p><b>Técnicas MITRE ATT&amp;CK.</b> ${inf.tecnicas_mitre.map((t) =>
+        `${esc(t.id)} · ${esc(t.nombre)} <small>(${t.observada ? "observada en la ventana" : "historial del actor"})</small>`).join("; ")}</p>` : ""}
+      <p><b>Evaluación.</b> ${conCitas(inf.evaluacion, f)}</p>
+      <p><small>Confianza ${esc(inf.confianza_analitica)}: ${esc(inf.motivo_confianza)}</small></p>
+      ${(inf.recomendaciones || []).length ? `<p><b>Recomendaciones</b></p><ul>${inf.recomendaciones.map((r) => `<li>${conCitas(r, f)}</li>`).join("")}</ul>` : ""}
+      <details><summary>Fuentes (${citadas.length} citadas de ${f.length} provistas)</summary>
+        <ol>${f.map((x) => `<li value="${x.n}"${x.citada ? "" : ' class="vacio"'}>${enlace(x.url, x.titulo)} <small>· ${esc(x.fuente)} · ${esc(x.fecha)} · ${esc(x.tipo)}</small></li>`).join("")}</ol>
+      </details>
+      <p><small>Informe generado automáticamente con IA a partir de las fuentes listadas. Mide coincidencia temporal, no atribución; requiere revisión del analista.</small></p>
+    </div>`;
+  }
+  if (comp && comp.clasificadas) {
+    html += `<details${inf ? "" : " open"}><summary><b>Reglas vs. IA</b> · ${comp.clasificadas} noticias en vivo clasificadas · acuerdo ${comp.porcentaje_acuerdo} %</summary>
+      <p>Coinciden en ${comp.coinciden}. Las reglas aceptan y la IA no: <b>${comp.solo_reglas}</b> (posibles falsos positivos de las reglas).
+      La IA acepta y las reglas no: <b>${comp.solo_ia}</b> (posibles falsos negativos). Distinta categoría: ${comp.distinta_categoria}.</p>
+      ${comp.discrepancias.length ? `<div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Noticia</th><th>Reglas</th><th>IA</th><th>Justificación de la IA</th></tr></thead><tbody>
+        ${comp.discrepancias.map((x) => `<tr><td style="white-space:nowrap">${esc(x.fecha)}</td><td>${enlace(x.url, x.titulo)}<br><small>${esc(x.fuente)}</small></td>
+        <td>${CAT_IA[x.reglas] || esc(x.reglas)}</td><td>${CAT_IA[x.ia] || esc(x.ia)}<br><small>${esc(x.confianza)}</small></td><td>${esc(x.justificacion)}</td></tr>`).join("")}
+      </tbody></table></div>` : ""}
+    </details>`;
+  }
+  if (d.ia && d.ia.costo_usd_por_mes) {
+    const meses = Object.entries(d.ia.costo_usd_por_mes);
+    if (meses.length) html += `<p><small>Costo estimado de la IA: ${meses.map(([m, u]) => `${esc(m)}: USD ${Number(u).toFixed(2)}`).join(" · ")}</small></p>`;
+  }
+  $("informe-contenido").innerHTML = html;
 }
 
 iniciar();

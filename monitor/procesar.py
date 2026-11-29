@@ -174,8 +174,8 @@ def ejecutar(recolectar_en_vivo: bool = True) -> dict:
                                                 hoy.isoformat(), **f)
                    for v, f in variantes.items()}
 
-    # Fase 2 (desactivada por defecto): clasificación con Haiku e informe con Sonnet.
-    informe = ia.procesar_si_esta_activada(config, eventos, resultado)
+    # Fase 2: clasificación con Haiku (comparación con las reglas) e informe con Sonnet.
+    salida_ia = ia.procesar_si_esta_activada(config, vivo, eventos, resultado, catalogo) or {}
 
     salida = {
         "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -197,7 +197,8 @@ def ejecutar(recolectar_en_vivo: bool = True) -> dict:
         "comparacion_modos": comparacion,
         "incidentes_sin_fecha": [e for e in historico.cargar_incidentes_sin_fecha() if en_foco(e, alcance)],
         "incidentes_descartados": [e for e in historico.cargar_incidentes_descartados() if en_foco(e, alcance)],
-        "informe_ia": informe,
+        "informe_ia": salida_ia.get("informe"),
+        "ia": {k: v for k, v in salida_ia.items() if k != "informe"} or None,
     }
     guardar_json(ARCHIVO_SALIDA_WEB, salida, compacto=True)
     n_geo = sum(e["carril"] == "geo" for e in eventos_web)

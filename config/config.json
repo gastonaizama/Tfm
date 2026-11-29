@@ -129,10 +129,14 @@
   },
 
   "ia": {
-    "_nota": "FASE 2 – todavía no implementada. Cuando se active, la API key se leerá del secreto ANTHROPIC_API_KEY de GitHub, nunca del código.",
-    "activada": false,
+    "_nota": "FASE 2 activa desde el 28/11/2026. La API key se lee del secreto ANTHROPIC_API_KEY de GitHub, nunca del código. Haiku clasifica cada noticia nueva una sola vez, para compararla con las reglas (el semáforo no cambia). Sonnet redacta un informe cuando hay alerta y solo vuelve a hacerlo si cambia la situación (nuevo detonante o ataque). Con 'generar_informe_solo_en_rojo' en true, el informe se genera solo en rojo.",
+    "activada": true,
     "modelo_clasificador": "claude-haiku-5-5",
     "modelo_informe": "claude-sonnet-5-5",
-    "generar_informe_solo_en_rojo": true
+    "generar_informe_solo_en_rojo": false,
+    "precios_usd_por_mtok": {
+      "claude-haiku-5-5": {"entrada": 0.10, "salida": 0.50},
+      "claude-sonnet-5-5": {"entrada": 2.0, "salida": 10.0}
+    }
   }
 }

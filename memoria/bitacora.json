@@ -60,6 +60,11 @@
       "version": "0.11",
       "fecha": "28/11/2026",
       "cambios": "Primer hecho clave del período en vivo (HC-017): el semáforo en vivo pasa a amarillo."
+    },
+    {
+      "version": "0.12",
+      "fecha": "28/11/2026",
+      "cambios": "Fase 2: clasificación con Claude Haiku 5.5, informe de inteligencia con Claude Sonnet 5.5 y comparación reglas vs. IA en la página."
     }
   ],
   "eventos": [
@@ -338,6 +343,12 @@
       "tipo": "Datos",
       "titulo": "Primer hecho clave cargado desde la bandeja de candidatos (HC-017)",
       "detalle": "Entre el 12/10 y el 28/11/2026 el monitor en vivo se mantuvo siempre en verde: en modo curado solo los hechos clave abren ventana, y la última ventana había cerrado el 10/05/2026. El autor revisó los 3 candidatos propuestos en ese período y confirmó el del 12/11: Irán declara organizaciones terroristas a la Armada y la Fuerza Aérea argentinas, en represalia por la designación de la Guardia Revolucionaria. Se carga con la fecha real del anuncio (11/11/2026) y fuente Buenos Aires Times. Abre una ventana de vigilancia de 21 días: el semáforo en vivo pasa a amarillo."
+    },
+    {
+      "fecha": "28/11/2026",
+      "tipo": "IA",
+      "titulo": "Fase 2 implementada y activada (Haiku + Sonnet)",
+      "detalle": "El autor cargó crédito en la API de Claude (USD 5, sin recarga automática) y guardó la clave como secreto de GitHub. Se implementó la Fase 2: Claude Haiku 5.5 clasifica cada noticia en vivo una sola vez para compararla con las reglas (el semáforo no cambia) y Claude Sonnet 5.5 redacta un informe de inteligencia con fuentes numeradas cuando hay alerta (amarillo o rojo), que solo se renueva si cambia la situación. Se registran los tokens y la web muestra el costo del mes. 8 pruebas nuevas con la API simulada. Una simulación con los datos reales estimó unos USD 0,03 para la primera revisión."
     }
   ]
 }
