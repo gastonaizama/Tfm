@@ -86,6 +86,17 @@ class TestInforme(BaseTmp):
         self.assertEqual(urls, ["https://ejemplo/hc", "https://ejemplo/inc"])  # nunca enlaces del modelo
         self.assertEqual([f["citada"] for f in a["fuentes"]], [True, False])  # la cita 99 no existe: se ignora
 
+    def test_sonnet_sin_uso_forzado(self):
+        # Sonnet 5.5 rechaza tool_choice "tool"/"any": se usa "auto" con herramienta strict.
+        with mock.patch.object(inf, "llamar_herramienta", return_value=INFORME) as m:
+            inf.informe_vigente(self.CFG, EVENTOS, resultado_amarillo(), {}, {}, "LulzSec")
+        self.assertIs(m.call_args.kwargs["forzar"], False)
+
+    def test_esquema_strict(self):
+        e = api._estricta(inf.HERRAMIENTA["input_schema"])
+        self.assertIs(e["additionalProperties"], False)
+        self.assertIs(e["properties"]["tecnicas_mitre"]["items"]["additionalProperties"], False)
+
     def test_solo_en_rojo(self):
         cfg = {**self.CFG, "generar_informe_solo_en_rojo": True}
         with mock.patch.object(inf, "llamar_herramienta") as m:

@@ -125,8 +125,9 @@ def informe_vigente(config_ia: dict, eventos: list[dict], resultado: dict, clasi
     modelo = config_ia["modelo_informe"]
     try:
         r = llamar_herramienta(modelo, PROMPT.read_text(encoding="utf-8"),
-                               _mensaje(resultado, fuentes, catalogo_mitre, actor),
-                               HERRAMIENTA, max_tokens=3000, tarea="informe")
+                               _mensaje(resultado, fuentes, catalogo_mitre, actor)
+                               + "\n\nRedactá el informe y entregalo llamando a la herramienta registrar_informe.",
+                               HERRAMIENTA, max_tokens=12000, tarea="informe", forzar=False, esfuerzo="medium")
     except ErrorIA as e:
         print(f"[IA] No se pudo generar el informe: {e}. Se reintentará en la próxima revisión.")
         # Se muestra el último informe del mismo periodo, si existe.
