@@ -70,6 +70,11 @@
       "version": "0.13",
       "fecha": "28/11/2026",
       "cambios": "Primer informe de inteligencia real generado por la IA (sección 16.5)."
+    },
+    {
+      "version": "0.14",
+      "fecha": "28/11/2026",
+      "cambios": "Rediseño de la página: solapas, mapa de Argentina por provincia e informe de inteligencia en ventana descargable."
     }
   ],
   "eventos": [
@@ -366,6 +371,12 @@
       "tipo": "IA",
       "titulo": "Primer informe de inteligencia real (Sonnet, amarillo)",
       "detalle": "Con el modo de llamada corregido, Sonnet redactó el primer informe del periodo abierto por HC-017: cita 19 de 21 fuentes, dice explícitamente que no hay ataques de LulzSec en la ventana, presenta las técnicas MITRE como historial del actor, usa lenguaje estimativo y asigna confianza baja con su motivo. Costo de la llamada: USD 0,026; total de la IA en noviembre: USD 0,03."
+    },
+    {
+      "fecha": "28/11/2026",
+      "tipo": "Web",
+      "titulo": "Rediseño de la página: tablero con solapas, mapa de Argentina e informe en ventana",
+      "detalle": "A pedido del autor, la página pasó a un tablero oscuro con solapas (Resumen, Línea de tiempo, Alertas, Actor, Mapa, Evaluación, Reglas vs. IA, Eventos, Fuentes y método). La pantalla principal muestra cinco indicadores, los últimos eventos y un mapa de la República Argentina con los incidentes por provincia (Natural Earth, provincia deducida del objetivo; organismos nacionales en CABA). El informe de inteligencia se abre en una ventana con botones para descargarlo (HTML) o imprimirlo / guardarlo como PDF."
     }
   ]
 }

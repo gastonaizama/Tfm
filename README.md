@@ -24,11 +24,14 @@ Con el cruce de ambas señales calcula un **semáforo de riesgo**:
 
 **Caso de estudio:** el hacktivismo pro-Palestina contra Argentina tras su acercamiento a Israel, entre agosto de 2023 y julio de 2024.
 
-La página tiene una sola pantalla:
-1. **Arriba**, el semáforo con el nivel actual y un resumen del periodo.
-2. **En el centro**, la línea de tiempo con dos carriles: hechos geopolíticos arriba y ataques abajo. Las ventanas de vigilancia aparecen sombreadas y debajo hay una franja con el nivel de cada día. Al pasar el mouse por un día se ve un resumen, y con un clic se ven todas sus noticias.
-3. **Abajo**, la lista de alertas con sus noticias, los grupos detectados y las técnicas MITRE ATT&CK.
-4. **Selector de fechas**, que permite pasar del modo **en vivo** (últimos 30 días) al modo **histórico** (cualquier rango; un botón carga directamente el caso de estudio).
+La página es un tablero organizado en **solapas** (rediseño del 28/11/2026):
+1. **Resumen** (pantalla principal): nivel actual del semáforo, indicadores clave, últimos eventos y un **mapa de la República Argentina** con los incidentes por provincia.
+2. **Línea de tiempo**: el semáforo del periodo y la línea con dos carriles (hechos geopolíticos arriba, ataques abajo), con las ventanas de vigilancia sombreadas. Al pasar el mouse por un día se ve un resumen y con un clic, todas sus noticias.
+3. **Alertas**, **Actor: LulzSec**, **Mapa**, **Evaluación**, **Reglas vs. IA**, **Eventos** y **Fuentes y método**.
+4. **Selector de fechas** (en las solapas que lo usan): modo **en vivo** (últimos 30 días) o **histórico** (cualquier rango; botones para el caso de estudio y el período completo).
+5. Botón **«Informe de inteligencia»**: abre el informe de la IA en una ventana, con opción de descargarlo (HTML) o imprimirlo / guardarlo como PDF.
+
+El mapa usa contornos de [Natural Earth](https://www.naturalearthdata.com/) (dominio público), incluidos en `web/mapa_ar.js`. La provincia de cada incidente se deduce del objetivo atacado; los organismos nacionales se ubican en CABA.
 
 ---
 
@@ -119,7 +122,7 @@ Tfm/
 │   ├── mitre.py                   ← catálogo ATT&CK
 │   ├── procesar.py                ← proceso completo
 │   └── ia/                        ← FASE 2 (IA: Haiku clasifica, Sonnet informa)
-├── web/                       ← la página (HTML + CSS + JavaScript, sin librerías)
+├── web/                       ← la página (HTML + CSS + JavaScript, sin librerías; mapa_ar.js = mapa)
 │   └── datos.json                 ← resultado que lee la página (se genera solo)
 ├── tests/test_reglas.py       ← pruebas automáticas de las reglas
 ├── docs/decisiones_tecnicas.md← decisiones de diseño (para la memoria del TFM)
