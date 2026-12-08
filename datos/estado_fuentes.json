@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-08T02:10:37+00:00",
+ "fecha": "2026-12-08T18:38:49+00:00",
  "fuentes": [
   {
    "nombre": "The Record",
@@ -28,9 +28,9 @@
   {
    "nombre": "WeLiveSecurity (ESET)",
    "url": "https://www.welivesecurity.com/es/rss/feed/",
-   "ok": true,
-   "items": 100,
-   "detalle": "",
+   "ok": false,
+   "items": 0,
+   "detalle": "feed sin entradas",
    "http": 200
   },
   {
@@ -45,7 +45,7 @@
    "nombre": "La Nación",
    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "ok": true,
-   "items": 83,
+   "items": 88,
    "detalle": "",
    "http": 200
   },
@@ -76,9 +76,9 @@
   {
    "nombre": "GDELT DOC API",
    "url": "(Argentina OR argentino OR Argentine OR \"gob.ar\") (hackeo OR hackers OR ciberataque OR hacktivistas OR hacktivists OR cyberattack OR DDoS OR defacement OR \"filtración de datos\" OR \"data leak\")",
-   "ok": false,
+   "ok": true,
    "items": 0,
-   "detalle": "LimiteGdelt: GDELT: límite de consultas (HTTP 429)"
+   "detalle": ""
   }
  ]
 }
