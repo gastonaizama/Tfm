@@ -216,7 +216,29 @@ Para replicarlo:
 
 ---
 
-## 8. Limitaciones conocidas
+## 8. Fase 3: alertas por Telegram (difusión)
+
+Cierra el ciclo de inteligencia: cuando cambia la situación, la plataforma envía un aviso a Telegram. El código está en `monitor/alertas.py`.
+
+**Cuándo avisa** (solo si algo cambió desde el último aviso):
+- Se abre una ventana de vigilancia (amarillo) o un hecho clave nuevo la extiende.
+- Aparece un ataque del actor en foco dentro de la ventana (rojo).
+- La IA redacta un informe de inteligencia nuevo (se envía su resumen ejecutivo).
+- La ventana se cierra y el semáforo vuelve a verde.
+
+El último estado avisado se guarda en `datos/alertas_estado.json`. La primera vez solo se registra la situación, sin avisar, para no enviar avisos viejos. Si Telegram falla, el aviso se reintenta en la revisión siguiente y la revisión nunca se detiene.
+
+Configuración (`config/config.json` → `alertas`): `activadas`, `avisar_informe`, `avisar_cierre` y `url_web`.
+
+Para replicarlo:
+1. En Telegram, hablar con **@BotFather**, enviar `/newbot` y seguir los pasos: entrega el **token** del bot.
+2. Enviarle cualquier mensaje al bot nuevo y abrir `https://api.telegram.org/bot<TOKEN>/getUpdates`: el número de `"chat":{"id": ...}` es el **chat id**.
+3. *Settings → Secrets and variables → Actions → New repository secret*: crear `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`. **Nunca se escriben en el código.**
+4. *Actions → Probar alerta de Telegram → Run workflow*: llega un mensaje de prueba. Si no llega, el registro de esa ejecución dice el motivo.
+
+---
+
+## 9. Limitaciones conocidas
 
 - **Palabras clave**: hay falsos positivos (noticias que mencionan los términos sin relación real) y falsos negativos (ataques descritos con otras palabras). La Fase 2 busca reducir ambos.
 - Solo se analizan el **título y el resumen** de cada noticia, no el texto completo.
@@ -227,7 +249,7 @@ Para replicarlo:
 
 ---
 
-## 9. Créditos y licencias de los datos
+## 10. Créditos y licencias de los datos
 
 - [The GDELT Project](https://www.gdeltproject.org/): uso libre con atribución.
 - [MITRE ATT&CK®](https://attack.mitre.org/): © The MITRE Corporation, usado según sus [términos de uso](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).

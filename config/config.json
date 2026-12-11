@@ -128,6 +128,15 @@
     "dias_retencion_noticias_vivo": 400
   },
 
+  "alertas": {
+    "_nota": "FASE 3 (difusión): avisos por Telegram cuando se abre o extiende una ventana, aparece un ataque del actor en foco, la IA redacta un informe nuevo o el semáforo vuelve a verde. El token y el chat se leen de los secretos TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID de GitHub, nunca del código. Si faltan, la revisión sigue igual sin enviar nada.",
+    "activadas": true,
+    "canal": "telegram",
+    "avisar_informe": true,
+    "avisar_cierre": true,
+    "url_web": "https://gastonaizama.github.io/Tfm/"
+  },
+
   "ia": {
     "_nota": "FASE 2 activa desde el 28/11/2026. La API key se lee del secreto ANTHROPIC_API_KEY de GitHub, nunca del código. Haiku clasifica cada noticia nueva una sola vez, para compararla con las reglas (el semáforo no cambia). Sonnet redacta un informe cuando hay alerta y solo vuelve a hacerlo si cambia la situación (nuevo detonante o ataque). Con 'generar_informe_solo_en_rojo' en true, el informe se genera solo en rojo.",
     "activada": true,
