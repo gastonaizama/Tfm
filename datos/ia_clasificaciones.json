@@ -680,5 +680,71 @@
   "justificacion": "La AFA confirmó que una de sus cuentas institucionales fue usada sin autorización para difundir mensajes a periodistas, lo que describe un acceso no autorizado contra un objetivo argentino; el texto no nombra grupo ni técnica MITRE concreta.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-11-29T01:36:13+00:00"
+ },
+ "https://www.lanacion.com.ar/el-mundo/polemica-por-la-frase-sobre-iran-que-the-new-york-times-atribuyo-a-rafael-grossi-y-que-el-oiea-salio-nid11122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Polémica diplomática sobre una frase atribuida a Grossi sobre Irán; es opinión/contexto, no una decisión ni un hecho con entidad para motivar represalias.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
+ },
+ "https://www.lanacion.com.ar/politica/milei-renovo-sus-criticas-a-lula-dijo-que-perjudica-al-mercosur-y-cuestiono-su-reunion-con-el-nid06122026/": {
+  "categoria": "geo",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "media",
+  "justificacion": "Milei critica a Lula por su reunión con el presidente de Irán y menciona atentados en Argentina; es una declaración política de crítica, sin decisión de gobierno ni voto, por lo que no es detonante.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
+ },
+ "https://www.lanacion.com.ar/sociedad/super-nino-2026-que-se-espera-en-la-argentina-y-el-mundo-del-fenomeno-que-la-onu-califico-como-el-nid03122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Nota meteorológica sobre el fenómeno El Niño, sin relación con Israel, Palestina, Irán ni ciberataques.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
+ },
+ "https://www.lanacion.com.ar/estados-unidos/grossi-cayo-al-cuarto-puesto-en-la-carrera-para-ser-jefe-de-la-onu-que-sigue-liderando-grynspan-nid30112026/": {
+  "categoria": "geo",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "baja",
+  "justificacion": "Proceso de selección del secretario general de la ONU en el que participa Grossi; no es un voto ni decisión sobre Israel, Palestina o Irán, así que no es detonante.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
+ },
+ "https://www.lanacion.com.ar/el-mundo/despego-el-primer-vuelo-directo-de-tel-aviv-a-buenos-aires-y-se-inaugura-la-ruta-nid30112026/": {
+  "categoria": "geo",
+  "es_detonante": true,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Inauguración de un vuelo directo Tel Aviv-Buenos Aires con declaraciones oficiales sobre un hito bilateral con Israel; es un hecho oficial con entidad suficiente para motivar represalias.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
+ },
+ "https://www.clevelandjewishnews.com/jns/international-tribunal-rejects-argentina-s-bid-to-halt-israeli-led-oil-project-near-the-falklands/article_80dfb620-1f49-57ce-94b6-da0622a5d411.html": {
+  "categoria": "geo",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "media",
+  "justificacion": "Un tribunal internacional rechaza la demanda argentina contra un proyecto petrolero israelí cerca de Malvinas; involucra a Argentina con Israel, pero es un fallo judicial de contexto y no una decisión de gobierno argentino ni un voto, por lo que no es detonante. El texto es breve y no detalla más.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-11T23:39:14+00:00"
  }
 }
