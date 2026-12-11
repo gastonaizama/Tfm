@@ -50,6 +50,9 @@ jobs:
         env:
           # Fase 2: el secreto se configura en Settings → Secrets and variables → Actions.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Fase 3: avisos por Telegram (mismos pasos: Settings → Secrets and variables → Actions).
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           MODO="${{ github.event.inputs.modo }}"
           if [ -z "$MODO" ]; then

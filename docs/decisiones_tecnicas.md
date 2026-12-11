@@ -244,6 +244,15 @@ Formato de cada decisión: **contexto → decisión → motivo → alternativas 
 - **Mapa:** contorno de Natural Earth (dominio público), simplificado e incluido en `web/mapa_ar.js` (sin conexión externa), con las Islas Malvinas. La provincia de cada incidente se deduce del objetivo (`monitor/provincias.py`); los organismos nacionales se ubican en CABA, sede del Gobierno nacional, marcados como "ubicación inferida". Es solo visual: no entra en ningún cálculo. Escala de color por tramos para que CABA no oculte al resto.
 - **Informe:** ventana modal con el informe completo; descarga como HTML autónomo (tema claro) e impresión / PDF desde el navegador, sin librerías externas.
 
+### D39. Fase 3: alertas por Telegram (11/12/2026)
+- **Motivo:** completar el ciclo de inteligencia con la **difusión**. Hasta ahora la plataforma recolectaba, procesaba y analizaba, pero había que entrar a la página para enterarse de un cambio.
+- **Canal: Telegram** (elegido por el autor frente al correo): llega al celular al instante y solo requiere crear un bot, sin contraseñas de correo.
+- **Avisar solo cambios:** apertura o extensión de una ventana, ataque del actor en foco dentro de la ventana, informe nuevo de la IA y cierre. Se compara con el último estado avisado (`datos/alertas_estado.json`), así una situación que se mantiene no genera avisos repetidos cada 6 horas.
+- **Primera ejecución sin aviso:** solo registra el estado actual, para no disparar avisos de situaciones viejas al configurar el bot.
+- **Robustez:** si faltan los secretos no se envía nada; si Telegram falla, el estado no se marca como avisado y se reintenta en la revisión siguiente; un error nunca detiene la revisión.
+- **Seguridad:** el token y el chat se leen de los secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`; el registro nunca imprime la dirección de Telegram porque contiene el token.
+- **Prueba manual:** workflow *Probar alerta de Telegram* (`python -m monitor alerta-prueba`), para que el autor compruebe la configuración desde GitHub.
+
 ---
 
 ## G. Limitaciones y consideraciones éticas

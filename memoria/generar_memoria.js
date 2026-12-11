@@ -484,12 +484,14 @@ add(
   V("**Fase 1 completa y en producción** en https://gastonaizama.github.io/Tfm/."),
   V("Revisión automática cada 6 horas; histórico de GDELT descargándose por partes."),
   V("**Fase 2 activada el 28/11/2026** (capítulo 16): Claude Haiku 5.5 clasifica las noticias en vivo y Claude Sonnet 5.5 redacta el informe de inteligencia cuando hay alerta. Primer informe real: 28/11/2026, nivel amarillo."),
+  V("**Fase 3 implementada el 11/12/2026** (capítulo 17): avisos por Telegram cuando cambia la situación del semáforo. Se activa cuando el autor crea el bot y guarda sus dos secretos en GitHub."),
   H2("13.2. Tareas pendientes del autor"),
   N("**Cargar los ataques conocidos**: **hecho el 14/10/2026** (13 incidentes en `datos/incidentes_historicos.csv`). Queda ampliarlo para el período extendido.", "numeros5"),
   N("**Verificar los 8 hechos clave:** confirmar fechas, completar `fuente_url` y marcar `verificado = si`.", "numeros5"),
   N("Completar el nombre del autor en la portada de esta memoria.", "numeros5"),
   N("**Completar la verificación:** quedan 6 incidentes (entre ellos INC-013, Stucx Team, sin fecha) y los 17 hechos clave (sección 14.6). Todos los hacktivistas con fecha ya están verificados.", "numeros5"),
   N("**Verificar los 17 hechos clave**, que desde el 30/10/2026 son los únicos detonantes del semáforo, y **revisar los candidatos** propuestos automáticamente en `datos/candidatos_hechos_clave.csv` (una fila por día).", "numeros5"),
+  N("**Crear el bot de Telegram** y guardar los secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` (README, sección 8); luego ejecutar *Probar alerta de Telegram*.", "numeros5"),
   H2("13.3. Próximos pasos propuestos"),
   V("**Evaluación del modelo:** proporción de ataques ocurridos dentro de ventanas de vigilancia, días de anticipación entre detonante y ataque, y alertas sin ataques posteriores."),
   V("**Análisis de sensibilidad:** hecho (ventanas de 3 a 30 días, detonantes automáticos frente a curados, tramos de calibración y validación; sección 15.5). Queda repetirlo cuando aparezcan ataques de LulzSec en el tramo de validación."),
@@ -697,6 +699,25 @@ add(
   H1("Anexo A. Bitácora del proyecto"),
   P("Registro cronológico de todo lo realizado. Se actualiza con cada avance."),
   tabla(["Fecha", "Tipo", "Hito", "Detalle"], bitacora.eventos.map((e) => [e.fecha, e.tipo, e.titulo, e.detalle]), [1250, 1650, 2300, 4438]),
+);
+
+// 17. Fase 3: difusión
+add(
+  H1("17. Fase 3: difusión de alertas por Telegram"),
+  P("El 11/12/2026 se implementó la **difusión**, la última etapa del ciclo de inteligencia. Hasta entonces la plataforma recolectaba, procesaba y analizaba, pero para enterarse de un cambio había que entrar a la página. Ahora, cuando cambia la situación, la plataforma envía un aviso por **Telegram** (canal elegido por el autor frente al correo, decisión D39)."),
+  H2("17.1. Cuándo se envía un aviso"),
+  V("**Apertura o extensión de una ventana:** un hecho clave nuevo pone el semáforo en amarillo o alarga la ventana vigente. El aviso incluye el hecho, su fuente y la fecha de cierre de la ventana."),
+  V("**Ataque del actor en foco:** aparece un ataque de LulzSec dentro de la ventana y el semáforo pasa a rojo."),
+  V("**Informe de inteligencia nuevo:** la IA redactó un informe (capítulo 16); se envía su título, el resumen ejecutivo y la confianza analítica."),
+  V("**Cierre:** la ventana termina y el semáforo vuelve a verde."),
+  P("Solo se avisa lo que **cambió** desde el último aviso, guardado en `datos/alertas_estado.json`: una situación que se mantiene no genera mensajes repetidos en cada revisión. La primera vez solo se registra el estado, sin avisar, para no enviar avisos de situaciones viejas."),
+  H2("17.2. Seguridad y robustez"),
+  V("El token del bot y el chat se guardan como secretos de GitHub (`TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`), nunca en el código; el registro no muestra la dirección de Telegram porque contiene el token."),
+  V("Si faltan los secretos no se envía nada; si Telegram falla, el aviso se reintenta en la revisión siguiente; un error nunca detiene la revisión."),
+  V("**Prueba manual:** el workflow *Probar alerta de Telegram* envía un mensaje de prueba para comprobar la configuración."),
+  V("14 pruebas automáticas nuevas (`tests/test_alertas.py`) cubren cada tipo de aviso, la primera ejecución, la falta de secretos y las fallas de envío, con Telegram simulado."),
+  H2("17.3. Ejemplo de aviso"),
+  P("Con los datos reales del 11/11/2026 (Irán declara organizaciones terroristas a la Armada y la Fuerza Aérea argentinas), el aviso habría sido: «🟡 Semáforo AMARILLO. Se abrió una ventana de vigilancia hasta el 02/12/2026. Hecho clave detonante: 11/11/2026, Irán declara organizaciones terroristas a la Armada y la Fuerza Aérea argentinas (fuente). Durante la ventana se vigila la actividad de LulzSec contra objetivos argentinos», seguido del resumen del informe de la IA y el enlace al tablero."),
 );
 
 // Anexo B: glosario

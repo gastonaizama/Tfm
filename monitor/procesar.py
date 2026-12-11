@@ -3,7 +3,7 @@ import hashlib
 import time
 from datetime import datetime, timedelta, timezone
 
-from . import evaluacion, historico, mitre, semaforo
+from . import alertas, evaluacion, historico, mitre, semaforo
 from .clasificador import Clasificador
 from .config import (ARCHIVO_ESTADO_FUENTES, ARCHIVO_GDELT_HIST, ARCHIVO_NOTICIAS, ARCHIVO_SALIDA_WEB, cargar_config,
                      cargar_mapeo_mitre, guardar_json, leer_json)
@@ -204,6 +204,9 @@ def ejecutar(recolectar_en_vivo: bool = True) -> dict:
         "ia": {k: v for k, v in salida_ia.items() if k != "informe"} or None,
     }
     guardar_json(ARCHIVO_SALIDA_WEB, salida, compacto=True)
+
+    # Fase 3: difusión. Aviso por Telegram si cambió la situación (nunca detiene la revisión).
+    alertas.procesar(salida, config)
     n_geo = sum(e["carril"] == "geo" for e in eventos_web)
     print(f"[Resultado] Nivel actual: {resultado['actual']['nivel'].upper()} | "
           f"eventos geo: {n_geo} | ataques de {alcance.get('actor_foco', 'todos')}: {len(eventos_web) - n_geo} | "

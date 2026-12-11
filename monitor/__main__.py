@@ -5,6 +5,7 @@
   python -m monitor historico --reiniciar  # borra el histórico de GDELT y empieza de nuevo
   python -m monitor diagnostico            # prueba variantes de consulta a GDELT (para ajustar)
   python -m monitor telegram               # lee los canales de Telegram y muestra qué se clasifica como reclamo
+  python -m monitor alerta-prueba          # envía un mensaje de prueba al bot de Telegram (Fase 3)
 """
 import sys
 
@@ -63,6 +64,9 @@ def main() -> None:
         diagnostico_gdelt(cargar_config())
     elif comando == "telegram":
         diagnostico_telegram(cargar_config())
+    elif comando == "alerta-prueba":
+        from .alertas import enviar_prueba
+        enviar_prueba(cargar_config())
     else:
         print(__doc__)
         sys.exit(1)
