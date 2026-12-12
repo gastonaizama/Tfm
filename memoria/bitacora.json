@@ -388,6 +388,12 @@
       "tipo": "Alertas",
       "titulo": "Fase 3: avisos por Telegram (difusión)",
       "detalle": "A pedido del autor se implementó la difusión, última etapa del ciclo de inteligencia. La plataforma envía un aviso por Telegram cuando se abre o extiende una ventana de vigilancia, aparece un ataque de LulzSec dentro de la ventana, la IA redacta un informe nuevo o el semáforo vuelve a verde. Solo avisa cambios respecto del último aviso guardado (datos/alertas_estado.json); la primera vez registra el estado sin avisar. El token y el chat van como secretos de GitHub (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID). Nuevo workflow 'Probar alerta de Telegram' y 14 pruebas automáticas. Ese mismo día el autor recargó el saldo de la API de Claude, que estaba en USD 0 desde fines de noviembre: la IA no clasificaba noticias desde el 29/11."
+    },
+    {
+      "fecha": "11/12/2026",
+      "tipo": "Alertas",
+      "titulo": "Alertas por Telegram activadas y probadas",
+      "detalle": "El autor creó el bot de Telegram, guardó los secretos TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID en GitHub y ejecutó el workflow 'Probar alerta de Telegram': el mensaje de prueba llegó al celular (captura en la memoria). Con el saldo recargado, la IA volvió a clasificar: ese día procesó las noticias pendientes desde el 29/11."
     }
   ]
 }
