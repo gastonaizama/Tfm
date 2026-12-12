@@ -1,0 +1,12 @@
+{
+ "_nota": "Último estado avisado por Telegram (Fase 3). Borrar 'ultimo' reinicia los avisos sin enviar nada.",
+ "ultimo": {
+  "nivel": "verde",
+  "periodo": null,
+  "fin": null,
+  "detonantes": [],
+  "ataques": [],
+  "informe": null,
+  "fecha": "2026-12-12T09:43:33+00:00"
+ }
+}
