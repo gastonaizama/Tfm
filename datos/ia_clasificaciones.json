@@ -768,5 +768,16 @@
   "justificacion": "Declaraciones del canciller sobre la gala en Mar-a-Lago y una consulta de Kushner sobre reconstruir Gaza; involucra a Argentina con temas de Palestina, pero es opinión y contexto, sin decisión, visita oficial ni voto que sea detonante.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-15T14:03:09+00:00"
+ },
+ "https://www.lanacion.com.ar/el-mundo/tras-una-nueva-votacion-la-onu-sigue-sin-definir-a-su-proximo-jefe-y-se-acerca-al-vacio-de-poder-nid16122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Noticia sobre la elección del próximo secretario general de la ONU; menciona a Grossi, pero no es un hecho geopolítico con Israel, Palestina o Irán ni un ciberataque contra Argentina.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-16T21:11:03+00:00"
  }
 }
