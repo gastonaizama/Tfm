@@ -779,5 +779,27 @@
   "justificacion": "Noticia sobre la elección del próximo secretario general de la ONU; menciona a Grossi, pero no es un hecho geopolítico con Israel, Palestina o Irán ni un ciberataque contra Argentina.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-16T21:11:03+00:00"
+ },
+ "https://www.lanacion.com.ar/opinion/una-puerta-que-conviene-cerrar-nid18122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Opinión editorial sobre el dictamen de la ONU en el caso Correa y el Código Procesal Penal; no involucra a Israel, Palestina o Irán ni describe un ciberataque.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-18T05:31:29+00:00"
+ },
+ "https://www.lanacion.com.ar/espectaculos/el-discurso-de-marcela-tinayre-en-nombre-de-mirtha-legrand-este-homenaje-de-hoy-es-el-incentivo-para-nid16122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Nota de espectáculos sobre el homenaje a Mirtha Legrand y su retiro; no es geopolítica ni ciberataque.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-18T05:31:29+00:00"
  }
 }
