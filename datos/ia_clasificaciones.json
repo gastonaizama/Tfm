@@ -812,5 +812,16 @@
   "justificacion": "Nota de turismo sobre pueblos alternativos; no involucra geopolítica con Israel, Palestina o Irán ni ciberataques.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-21T05:50:48+00:00"
+ },
+ "https://www.infobae.com/mexico/2026/12/21/damian-alcazar-pide-que-carlos-loret-de-mola-vea-la-nueva-serie-el-caso-florence-cassez-va-estar-buena/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Nota de espectáculo sobre una serie de televisión mexicana y el caso Florence Cassez; no involucra a Argentina, Israel, Palestina ni Irán, ni describe un ciberataque.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-21T15:34:55+00:00"
  }
 }
