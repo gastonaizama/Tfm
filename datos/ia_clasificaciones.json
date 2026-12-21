@@ -801,5 +801,16 @@
   "justificacion": "Nota de espectáculos sobre el homenaje a Mirtha Legrand y su retiro; no es geopolítica ni ciberataque.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-18T05:31:29+00:00"
+ },
+ "https://www.lanacion.com.ar/revista-lugares/argentina-ya-tiene-diez-pueblos-reconocidos-como-joyas-de-turismo-alternativo-nid21122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Nota de turismo sobre pueblos alternativos; no involucra geopolítica con Israel, Palestina o Irán ni ciberataques.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-21T05:50:48+00:00"
  }
 }

@@ -21,11 +21,11 @@
   },
   "2026-12": {
    "claude-haiku-5-5": {
-    "llamadas": 4,
-    "tokens_entrada": 8840,
-    "tokens_salida": 1787,
+    "llamadas": 5,
+    "tokens_entrada": 10733,
+    "tokens_salida": 1951,
     "por_tarea": {
-     "clasificacion": 4
+     "clasificacion": 5
     }
    }
   }
