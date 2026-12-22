@@ -823,5 +823,16 @@
   "justificacion": "Nota de espectáculo sobre una serie de televisión mexicana y el caso Florence Cassez; no involucra a Argentina, Israel, Palestina ni Irán, ni describe un ciberataque.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-21T15:34:55+00:00"
+ },
+ "https://www.infobae.com/america/america-latina/2026/12/22/diana-salazar-recibe-el-premio-internacional-a-la-excelencia-anticorrupcion-respaldado-por-la-onu/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Premio anticorrupción a una embajadora ecuatoriana en Argentina; no involucra a Argentina con Israel, Palestina o Irán ni describe un ciberataque.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-22T00:44:49+00:00"
  }
 }
