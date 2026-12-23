@@ -834,5 +834,16 @@
   "justificacion": "Premio anticorrupción a una embajadora ecuatoriana en Argentina; no involucra a Argentina con Israel, Palestina o Irán ni describe un ciberataque.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-22T00:44:49+00:00"
+ },
+ "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html": {
+  "categoria": "ataque",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": true,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "baja",
+  "justificacion": "Reporta que sitios de noticias en Argentina (entre otros países) sirven exploits para robar datos de iPhone, pero el texto es truncado y no detalla el caso argentino ni las técnicas con claridad.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-23T13:58:46+00:00"
  }
 }
