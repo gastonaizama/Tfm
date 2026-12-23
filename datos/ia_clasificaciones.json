@@ -845,5 +845,16 @@
   "justificacion": "Reporta que sitios de noticias en Argentina (entre otros países) sirven exploits para robar datos de iPhone, pero el texto es truncado y no detalla el caso argentino ni las técnicas con claridad.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-23T13:58:46+00:00"
+ },
+ "https://www.infobae.com/america/agencias/2026/12/23/milei-afirma-que-israel-actua-en-legitima-defensa-y-que-los-palestinos-son-neonazis/": {
+  "categoria": "geo",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "media",
+  "justificacion": "Declaraciones del presidente argentino sobre Israel y los palestinos, un hecho geopolítico, pero son una opinión pública sin decisión de gobierno, voto ni visita oficial, por lo que no es detonante.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-23T23:06:17+00:00"
  }
 }

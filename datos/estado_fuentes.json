@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T13:58:09+00:00",
+ "fecha": "2026-12-23T23:05:43+00:00",
  "fuentes": [
   {
    "nombre": "The Record",
@@ -45,7 +45,7 @@
    "nombre": "La Nación",
    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "ok": true,
-   "items": 95,
+   "items": 82,
    "detalle": "",
    "http": 200
   },
@@ -62,7 +62,7 @@
    "nombre": "Telegram · LulzSec Black",
    "url": "https://t.me/s/LulzSecBlack",
    "ok": true,
-   "items": 37,
+   "items": 40,
    "detalle": "",
    "http": 200
   },
