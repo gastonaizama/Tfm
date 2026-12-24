@@ -856,5 +856,16 @@
   "justificacion": "Declaraciones del presidente argentino sobre Israel y los palestinos, un hecho geopolítico, pero son una opinión pública sin decisión de gobierno, voto ni visita oficial, por lo que no es detonante.",
   "modelo": "claude-haiku-5-5",
   "fecha_clasificacion": "2026-12-23T23:06:17+00:00"
+ },
+ "https://www.lanacion.com.ar/politica/los-momentos-mas-calientes-del-duelo-milei-rosemblat-y-la-irrupcion-del-elefante-en-la-sala-nid23122026/": {
+  "categoria": "ninguna",
+  "es_detonante": false,
+  "es_ataque_contra_argentina": false,
+  "grupos": [],
+  "tecnicas": [],
+  "confianza": "alta",
+  "justificacion": "Cobertura de una entrevista política (duelo Milei-Rosemblat) con menciones a temas variados; no describe ningún ciberataque ni un hecho geopolítico concreto con Israel o Irán, y el mero mencionar a Israel en un resumen de entrevista es contexto, no detonante.",
+  "modelo": "claude-haiku-5-5",
+  "fecha_clasificacion": "2026-12-24T06:15:57+00:00"
  }
 }
