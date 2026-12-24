@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T14:02:50+00:00",
+ "fecha": "2026-12-24T23:01:55+00:00",
  "fuentes": [
   {
    "nombre": "The Record",
@@ -45,7 +45,7 @@
    "nombre": "La Nación",
    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "ok": true,
-   "items": 89,
+   "items": 84,
    "detalle": "",
    "http": 200
   },
@@ -71,14 +71,14 @@
    "url": "(Argentina OR argentino OR Argentine OR Milei) (Israel OR Hamas OR Iran OR AMIA OR embajada OR embassy OR Palestina OR Palestinian OR Hezbollah)",
    "ok": false,
    "items": 0,
-   "detalle": "ConnectTimeout: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28Argentina+OR+argentino+OR+Argentine+OR+Milei%29+%28Israel+OR+Hamas+OR+Iran+OR+AMIA+OR+embajada+OR+embassy+OR+Palestina+OR+Palestinian+OR+Hezbollah%29&mode=ArtList&forma"
+   "detalle": "LimiteGdelt: GDELT: límite de consultas (HTTP 429)"
   },
   {
    "nombre": "GDELT DOC API",
    "url": "(Argentina OR argentino OR Argentine OR \"gob.ar\") (hackeo OR hackers OR ciberataque OR hacktivistas OR hacktivists OR cyberattack OR DDoS OR defacement OR \"filtración de datos\" OR \"data leak\")",
-   "ok": false,
+   "ok": true,
    "items": 0,
-   "detalle": "LimiteGdelt: GDELT: límite de consultas (HTTP 429)"
+   "detalle": ""
   }
  ]
 }
