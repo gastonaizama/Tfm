@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-25T13:57:21+00:00",
+ "fecha": "2026-12-25T23:02:07+00:00",
  "fuentes": [
   {
    "nombre": "The Record",
@@ -45,7 +45,7 @@
    "nombre": "La Nación",
    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "ok": true,
-   "items": 84,
+   "items": 75,
    "detalle": "",
    "http": 200
   },
@@ -62,7 +62,7 @@
    "nombre": "Telegram · LulzSec Black",
    "url": "https://t.me/s/LulzSecBlack",
    "ok": true,
-   "items": 43,
+   "items": 44,
    "detalle": "",
    "http": 200
   },
@@ -70,7 +70,7 @@
    "nombre": "GDELT DOC API",
    "url": "(Argentina OR argentino OR Argentine OR Milei) (Israel OR Hamas OR Iran OR AMIA OR embajada OR embassy OR Palestina OR Palestinian OR Hezbollah)",
    "ok": true,
-   "items": 14,
+   "items": 6,
    "detalle": ""
   },
   {
