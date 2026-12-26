@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-25T23:02:07+00:00",
+ "fecha": "2026-12-26T06:02:16+00:00",
  "fuentes": [
   {
    "nombre": "The Record",
@@ -45,7 +45,7 @@
    "nombre": "La Nación",
    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "ok": true,
-   "items": 75,
+   "items": 82,
    "detalle": "",
    "http": 200
   },
